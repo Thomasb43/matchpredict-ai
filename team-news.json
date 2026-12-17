@@ -1,0 +1,102 @@
+{
+  "updatedAt": "2026-12-17T17:00:00Z",
+  "matches": {
+    "bayern-werder-2026-12-18": {
+      "providerFixtureId": "bundesliga-2026-12-18-bayern-werder",
+      "kickoff": "2026-12-18T19:30:00Z",
+      "homeTeam": "Bayern München",
+      "awayTeam": "Werder Bremen",
+      "source": "Bundesliga.com (16.12.2026), t-online (17.12.2026); redaktionell geprüft",
+      "sourceUrl": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "updatedAt": "2026-12-17T17:00:00Z",
+      "verified": true,
+      "home": {
+        "injuries": [
+          {
+            "name": "Harry Kane",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Konrad Laimer",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Jamal Musiala",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Manuel Neuer",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Ismael Saibari",
+            "role": "unknown",
+            "verified": true
+          }
+        ],
+        "suspensions": [
+          {
+            "name": "Joshua Kimmich",
+            "role": "starter",
+            "verified": true
+          }
+        ]
+      },
+      "away": {
+        "injuries": [
+          {
+            "name": "Mitchell Weiser",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Jens Stage",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Youri Regeer",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Olivier Deman",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Moussa Ndiaye",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Salim Musah",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Skelly Alvero",
+            "role": "unknown",
+            "verified": true
+          },
+          {
+            "name": "Keke Topp",
+            "role": "unknown",
+            "verified": true
+          }
+        ],
+        "suspensions": [
+          {
+            "name": "Marco Friedl",
+            "role": "starter",
+            "verified": true
+          }
+        ]
+      }
+    }
+  }
+}
