@@ -14,7 +14,7 @@ for team in teams:
         with urllib.request.urlopen(req,timeout=12) as res: data=res.read(350000)
         xml=ET.fromstring(data)
         items=[]
-        for item in xml.findall('.//channel/item')[:8]:
+        for item in xml.findall('.//channel/item')[:15]:
             title=item.findtext('title','').strip()
             link=item.findtext('link','').strip()
             date=item.findtext('pubDate','').strip()
@@ -31,13 +31,13 @@ for team in teams:
         print('RSS unavailable for',team,type(e).__name__)
     time.sleep(.15)
 # Multi-source headline agreement is only a research lead, never a verified absence.
-pattern=re.compile(r"\\b([A-ZÄÖÜ][a-zäöüßéèáíóú-]+(?:\\s+[A-ZÄÖÜ][a-zäöüßéèáíóú-]+){1,2})\\s+(?:fällt\\s+aus|fehlt\\s+(?:gegen|am|beim)|ist\\s+gesperrt|muss\\s+pausieren)\\b",re.I)
+pattern=re.compile(r"\b([A-ZÄÖÜ][a-zäöüßéèáíóú-]+(?:\s+[A-ZÄÖÜ][a-zäöüßéèáíóú-]+){1,2})\s+(?:fällt\s+aus|fehlt\s+(?:gegen|am|beim)|ist\s+gesperrt|muss\s+pausieren)\b",re.I)
 candidates={}
 for team,articles in result.items():
     by_name=collections.defaultdict(list)
     for article in articles:
         title=article["title"]
-        if re.search(r"\\b(nicht|kein|fraglich|könnte|droht|wohl|angeblich)\\b",title,re.I): continue
+        if re.search(r"\b(nicht|kein|fraglich|könnte|droht|wohl|angeblich)\b",title,re.I): continue
         for match in pattern.finditer(title):
             name=match.group(1).strip()
             if name.casefold() in {"bayern münchen","werder bremen","borussia dortmund","real madrid"}: continue
