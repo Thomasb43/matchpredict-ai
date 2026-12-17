@@ -39,10 +39,11 @@ for league in leagues:
         fixture_id=info["id"]
         home=fixture["teams"]["home"]
         away=fixture["teams"]["away"]
-        record={"providerFixtureId":fixture_id,"kickoff":info["date"],"homeTeam":home["name"],"awayTeam":away["name"],"source":"API-Football","updatedAt":now.isoformat(),"home":{},"away":{}}
+        record={"providerFixtureId":fixture_id,"kickoff":info["date"],"homeTeam":home["name"],"awayTeam":away["name"],"source":"API-Football","updatedAt":now.isoformat(),"home":{},"away":{},"verified":False}
         if mins<=240:
             try:
                 injuries=get(f"injuries?fixture={fixture_id}")
+                record["verified"]=True
                 for item in injuries:
                     team_id=item.get("team",{}).get("id")
                     side="home" if team_id==home["id"] else "away" if team_id==away["id"] else None
@@ -51,11 +52,12 @@ for league in leagues:
                     name=item.get("player",{}).get("name")
                     if not name: continue
                     field="suspensions" if "suspend" in typ else "injuries"
-                    record[side].setdefault(field,[]).append(name)
+                    record[side].setdefault(field,[]).append({"name":name,"role":"unknown","verified":True})
             except Exception as exc: print("Injuries unavailable:",fixture_id,str(exc))
         if mins<=75:
             try:
                 lineups=get(f"fixtures/lineups?fixture={fixture_id}")
+                if lineups: record["verified"]=True
                 for team in lineups:
                     team_id=team.get("team",{}).get("id")
                     side="home" if team_id==home["id"] else "away" if team_id==away["id"] else None
