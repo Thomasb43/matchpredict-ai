@@ -18,21 +18,21 @@ try:
     clubs=["Bayern","Dortmund","Leipzig","Leverkusen","Frankfurt","Bremen","Stuttgart","Freiburg","Hoffenheim","Augsburg","Mainz","Hamburg","St. Pauli","Cologne","Köln","Wolfsburg","Gladbach","Union","Heidenheim","Paderborn","Elversberg","Schalke"]
     data={}
     for i,line in enumerate(lines):
-        match=re.match(r"^(.{3,60}):\\s*(.*)$",line)
+        match=re.match(r"^(.{3,60}):\s*(.*)$",line)
         if not match or not any(c.lower() in match.group(1).lower() for c in clubs):continue
         club=match.group(1).strip()
         section=" ".join(lines[i+1:i+13])
         # Only take explicit source labels and stop before the next field/coach.
-        out=re.search(r"\\bOut:\\s*(.+?)(?=\\s+(?:Doubtful:|Coach:|Suspended:|\\w.{0,30}:)|$)",section,re.I)
-        doubtful=re.search(r"\\bDoubtful:\\s*(.+?)(?=\\s+(?:Coach:|Out:|Suspended:|\\w.{0,30}:)|$)",section,re.I)
+        out=re.search(r"\bOut:\s*(.+?)(?=\s+(?:Doubtful:|Coach:|Suspended:|\w.{0,30}:)|$)",section,re.I)
+        doubtful=re.search(r"\bDoubtful:\s*(.+?)(?=\s+(?:Coach:|Out:|Suspended:|\w.{0,30}:)|$)",section,re.I)
         if not out and not doubtful:continue
         def players(value):
             if not value:return []
-            return [x.strip() for x in re.split(r",\\s*",value) if 2<len(x.strip())<90][:15]
+            return [x.strip() for x in re.split(r",\s*",value) if 2<len(x.strip())<90][:15]
         data[club]={"out":players(out.group(1) if out else ""),"doubtful":players(doubtful.group(1) if doubtful else "")}
     if not data:raise RuntimeError("No explicitly labelled club availability sections found")
     output={"updatedAt":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source":"Bundesliga official matchday preview","sourceUrl":URL,"teams":data}
-    (ROOT/"official-availability.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\\n")
+    (ROOT/"official-availability.json").write_text(json.dumps(output,ensure_ascii=False,indent=2)+"\n")
     print("Saved official availability for",len(data),"clubs")
 except Exception as exc:
     print("Official preview not available or parsing failed; preserving existing feed:",exc)
