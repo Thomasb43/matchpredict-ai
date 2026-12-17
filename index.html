@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071827"><title>MatchPredict AI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071827;color:#f4f8fc;font:16px system-ui,-apple-system,sans-serif}header{padding:24px 18px;background:linear-gradient(135deg,#102d45,#064d48)}h1{margin:0;font-size:27px}small,.muted{color:#a7bac9}.wrap{max-width:760px;margin:auto;padding:16px}.panel{background:#10263a;border:1px solid #244359;border-radius:18px;padding:18px;margin:12px 0}label{display:block;color:#b6cfdf;font-size:13px;margin:14px 0 6px}select,button{width:100%;padding:13px;border-radius:11px;font-size:16px}select{background:#0b1c2b;color:white;border:1px solid #466277}button{background:#26c99a;color:#04291e;border:0;font-weight:750;margin-top:14px}button:disabled{opacity:.5}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.bar{height:20px;display:flex;border-radius:12px;overflow:hidden;margin:16px 0 10px}.bar span:nth-child(1){background:#21bb84}.bar span:nth-child(2){background:#edb63c}.bar span:nth-child(3){background:#f36d6d}.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}.stats b{font-size:23px}.match{padding:13px;border-top:1px solid #2b4657;cursor:pointer}.match:hover{background:#193a4c}.tag{font-size:12px;background:#1a4354;padding:5px 9px;border-radius:10px}#message{font-size:13px;color:#c5d6e0}.hidden{display:none}footer{padding:20px;text-align:center;color:#8da7b7;font-size:12px}
-</style></head><body><header><div class="wrap"><h1>⚽ MatchPredict <span style="color:#29d6a5">AI</span></h1><div class="muted">Fußball-Analyse · Version 1.0 · keine Wett-App</div></div></header>
+</style></head><body><header><div class="wrap"><h1>⚽ MatchPredict <span style="color:#29d6a5">AI</span></h1><div class="muted">Fußball-Analyse · Version 1.1 · keine Wett-App</div></div></header>
 <main class="wrap"><section class="panel"><div class="row"><strong>Wettbewerb</strong><span class="tag" id="source">Datenstatus prüfen</span></div><label for="league">Liga auswählen</label><select id="league"><option value="bl1">🇩🇪 Bundesliga</option><option value="pl">🏴 Premier League</option><option value="pd">🇪🇸 La Liga</option><option value="sa">🇮🇹 Serie A</option><option value="fl1">🇫🇷 Ligue 1</option><option value="cl">🇪🇺 Champions League</option></select><button id="load">Aktuelle Daten laden</button><p id="message">Für die Bundesliga werden öffentliche Spieldaten von OpenLigaDB abgerufen. Weitere Ligen benötigen noch eine Datenquelle.</p></section>
 <section class="panel"><strong>Spiel analysieren</strong><label>Heimmannschaft</label><select id="home"></select><label>Auswärtsmannschaft</label><select id="away"></select><button id="calc">Wahrscheinlichkeiten berechnen</button><div id="result" class="hidden"><h2 id="fixture"></h2><div class="bar" id="bar"></div><div class="stats"><div><b id="p1"></b><div class="muted">Heimsieg</div></div><div><b id="px"></b><div class="muted">Remis</div></div><div><b id="p2"></b><div class="muted">Auswärtssieg</div></div></div><p id="detail"></p><div id="analysis" class="panel" style="margin:12px 0"></div><div id="absenceImpact" class="panel" style="margin:12px 0"></div><small id="disclaimer"></small></div></section>
 <section class="panel"><div class="row"><strong>Kommende Spiele & Prognosen</strong><span class="tag" id="count">0 Spiele</span></div><div id="matches" class="muted" style="padding-top:12px">Noch keine Daten geladen.</div></section><section class="panel"><strong>Team-News & Aufstellungen</strong><p class="muted">Verletzte, Sperren, voraussichtliche und bestätigte Startelf – nur mit belegbarer Datenquelle. Keine erfundenen Spielernamen.</p><label for="lineupMatch">Begegnung</label><select id="lineupMatch"></select><div id="lineupStatus" class="panel" style="margin:12px 0">Bitte zunächst aktuelle Ligadaten laden.</div><button id="lineupRefresh">Team-News aktualisieren</button><small>45 Minuten vor Anpfiff beginnt die automatische Prüfung auf bestätigte Aufstellungen, solange diese App geöffnet ist. Veröffentlichung hängt von der Datenquelle ab.</small></section><section class="panel"><strong>KI-Recherche: Aktuelle Mannschaftsmeldungen</strong><p class="muted">Öffentliche Nachrichtenüberschriften mit Quellenlinks. Die Meldungen sind Hinweise, keine verifizierten Verletzungen oder Sperren.</p><div id="researchStatus" class="muted">Recherche-Daten werden geladen …</div><div id="researchResults"></div><button id="researchReload">Nachrichten aktualisieren</button></section><section class="panel"><strong>Modell-Check</strong><p id="accuracy" class="muted">Nach dem Laden werden zurückliegende Prognosen geprüft.</p><small>Rücktest mit zeitlich getrennten Daten; keine Garantie für künftige Treffer.</small></section></main>
@@ -49,19 +49,28 @@ function verifiedFixture(h,a){
 function verifiedAbsences(side){
  if(!side||typeof side!=='object')return [];
  const arr=[...(Array.isArray(side.injuries)?side.injuries:[]),...(Array.isArray(side.suspensions)?side.suspensions:[])];
- return [...new Set(arr.filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim()))].slice(0,15);
+ const valid=arr.map(x=>typeof x==='string'?{name:x,role:'unknown',verified:true}:x).filter(x=>x&&typeof x.name==='string'&&x.name.trim()&&x.verified!==false);
+ return [...new Map(valid.map(x=>[x.name.trim().toLowerCase(),{name:x.name.trim(),role:String(x.role||'unknown').toLowerCase(),importance:Number.isFinite(+x.importance)?Math.max(0,Math.min(1,+x.importance)):null}])).values()].slice(0,15);
 }
+function absenceWeight(p){
+ // Only explicit role / importance metadata can distinguish a key player.
+ // Otherwise use a modest generic weight, never infer from a name.
+ if(p.importance!==null)return .008+.032*p.importance;
+ return ({starter:.03,regular:.023,rotation:.013,substitute:.008,unknown:.015})[p.role]||.015;
+}
+
 function adjustForAbsences(base,h,a){
  const record=verifiedFixture(h,a);
- if(!record||!record.source||!record.updatedAt)return {...base,absenceAdjustment:null};
+ if(!record||!record.source||!record.updatedAt||record.verified!==true)return {...base,absenceAdjustment:null};
  const timestamp=new Date(record.updatedAt).getTime();
  if(!Number.isFinite(timestamp)||Date.now()-timestamp>48*3600000||timestamp>Date.now()+3600000)return {...base,absenceAdjustment:null};
  const ha=verifiedAbsences(record.home),aa=verifiedAbsences(record.away);
  if(!ha.length&&!aa.length)return {...base,absenceAdjustment:null};
  // Simplified sensitivity model: 2% attacking reduction per verified absence, capped at 10%.
  // Not player-specific; display clearly as scenario, not a trained injury model.
- const lh=Math.max(.2,base.lh*(1-Math.min(.1,ha.length*.02))*(1+Math.min(.04,aa.length*.008)));
- const la=Math.max(.2,base.la*(1-Math.min(.1,aa.length*.02))*(1+Math.min(.04,ha.length*.008)));
+ const hLoss=Math.min(.12,ha.reduce((v,p)=>v+absenceWeight(p),0)),aLoss=Math.min(.12,aa.reduce((v,p)=>v+absenceWeight(p),0));
+ const lh=Math.max(.2,base.lh*(1-hLoss)*(1+Math.min(.04,aLoss*.4)));
+ const la=Math.max(.2,base.la*(1-aLoss)*(1+Math.min(.04,hLoss*.4)));
  let p=[0,0,0],over=0,btts=0,best={v:0,h:0,a:0};
  for(let i=0;i<=12;i++)for(let j=0;j<=12;j++){const v=poisson(i,lh)*poisson(j,la);p[i>j?0:i===j?1:2]+=v;if(i+j>2)over+=v;if(i&&j)btts+=v;if(v>best.v)best={v,h:i,a:j}}
  const total=p.reduce((x,y)=>x+y,0);
@@ -73,10 +82,10 @@ function renderAbsenceImpact(h,a,base,f){
  if(!x){el.textContent='Verletzungen & Sperren: Keine aktuellen, zugeordneten und verifizierten Ausfalldaten. Die Prognose bleibt unverändert.';return}
  const pct=p=>Math.round(p*100)+' %';
  el.innerHTML='<strong>Ausfall-Szenario (Modellannahme)</strong>'+
- '<p>'+escapeHtml(h.name)+': '+escapeHtml(x.home.join(', ')||'Keine gemeldeten Ausfälle')+'</p>'+
- '<p>'+escapeHtml(a.name)+': '+escapeHtml(x.away.join(', ')||'Keine gemeldeten Ausfälle')+'</p>'+
+ '<p>'+escapeHtml(h.name)+': '+escapeHtml(x.home.map(p=>p.name+(p.role!=='unknown'?' ('+p.role+')':'')).join(', ')||'Keine gemeldeten Ausfälle')+'</p>'+
+ '<p>'+escapeHtml(a.name)+': '+escapeHtml(x.away.map(p=>p.name+(p.role!=='unknown'?' ('+p.role+')':'')).join(', ')||'Keine gemeldeten Ausfälle')+'</p>'+
  '<p>Ohne Ausfälle: '+x.baseline.map(pct).join(' / ')+' · Mit Ausfällen: '+f.p.map(pct).join(' / ')+'</p>'+
- '<small>Quelle: '+escapeHtml(x.source)+' · Stand: '+escapeHtml(x.updatedAt)+'. Pauschales Sensitivitätsmodell (2 % pro Ausfall, begrenzt); keine spielerspezifische Leistungsbewertung. Nur als Szenario interpretieren.</small>';
+ '<small>Quelle: '+escapeHtml(x.source)+' · Stand: '+escapeHtml(x.updatedAt)+'. Konservatives Szenariomodell mit Rollen-Gewichtung, sofern die Quelle sie liefert. Ohne Rollenangabe nur geringe Standardgewichtung. Keine trainierte Spielerleistungsbewertung. Nur als Szenario interpretieren.</small>';
 }
 
 function calculate(){if(!real){$('message').textContent='Bitte zuerst echte Bundesliga-Daten laden. Für andere Ligen ist der Datenabruf noch in Vorbereitung.';return}const h=teams.find(t=>t.id===$('home').value),a=teams.find(t=>t.id===$('away').value);if(!h||!a||h.id===a.id){$('message').textContent='Bitte zwei unterschiedliche Teams wählen.';return}const base=forecast(h,a);if(!base){$('message').textContent='Für diese Begegnung liegen noch zu wenige abgeschlossene Spiele vor.';return}const f=adjustForAbsences(base,h,a);const pct=n=>Math.round(n*100)+' %';$('fixture').textContent=h.name+' – '+a.name;['p1','px','p2'].forEach((id,i)=>$(id).textContent=pct(f.p[i]));$('bar').innerHTML=f.p.map(v=>'<span style="width:'+(v*100)+'%"></span>').join('');$('detail').textContent='Häufigstes Ergebnis: '+f.best.h+':'+f.best.a+' · Über 2,5 Tore: '+pct(f.over)+' · Beide treffen: '+pct(f.btts);$('disclaimer').textContent='Modell: Poisson-Verteilung, geglättete Heim-/Auswärts-Torstatistik aus '+f.n+' abgeschlossenen Ligaspielen. Keine Verletzungs- oder Aufstellungsdaten. Keine Garantie.';$('result').classList.remove('hidden');renderAnalysis(h,a,f);renderAbsenceImpact(h,a,base,f)}
