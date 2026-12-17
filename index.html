@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071827"><title>MatchPredict AI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071827;color:#f4f8fc;font:16px system-ui,-apple-system,sans-serif}header{padding:24px 18px;background:linear-gradient(135deg,#102d45,#064d48)}h1{margin:0;font-size:27px}small,.muted{color:#a7bac9}.wrap{max-width:760px;margin:auto;padding:16px}.panel{background:#10263a;border:1px solid #244359;border-radius:18px;padding:18px;margin:12px 0}label{display:block;color:#b6cfdf;font-size:13px;margin:14px 0 6px}select,button{width:100%;padding:13px;border-radius:11px;font-size:16px}select{background:#0b1c2b;color:white;border:1px solid #466277}button{background:#26c99a;color:#04291e;border:0;font-weight:750;margin-top:14px}button:disabled{opacity:.5}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.bar{height:20px;display:flex;border-radius:12px;overflow:hidden;margin:16px 0 10px}.bar span:nth-child(1){background:#21bb84}.bar span:nth-child(2){background:#edb63c}.bar span:nth-child(3){background:#f36d6d}.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}.stats b{font-size:23px}.match{padding:13px;border-top:1px solid #2b4657;cursor:pointer}.match:hover{background:#193a4c}.tag{font-size:12px;background:#1a4354;padding:5px 9px;border-radius:10px}#message{font-size:13px;color:#c5d6e0}.hidden{display:none}footer{padding:20px;text-align:center;color:#8da7b7;font-size:12px}
-</style></head><body><header><div class="wrap"><h1>⚽ MatchPredict <span style="color:#29d6a5">AI</span></h1><div class="muted">Fußball-Analyse · Version 1.1 · keine Wett-App</div></div></header>
+</style></head><body><header><div class="wrap"><h1>⚽ MatchPredict <span style="color:#29d6a5">AI</span></h1><div class="muted">Fußball-Analyse · Version 1.2 · keine Wett-App</div></div></header>
 <main class="wrap"><section class="panel"><div class="row"><strong>Wettbewerb</strong><span class="tag" id="source">Datenstatus prüfen</span></div><label for="league">Liga auswählen</label><select id="league"><option value="bl1">🇩🇪 Bundesliga</option><option value="pl">🏴 Premier League</option><option value="pd">🇪🇸 La Liga</option><option value="sa">🇮🇹 Serie A</option><option value="fl1">🇫🇷 Ligue 1</option><option value="cl">🇪🇺 Champions League</option></select><button id="load">Aktuelle Daten laden</button><p id="message">Für die Bundesliga werden öffentliche Spieldaten von OpenLigaDB abgerufen. Weitere Ligen benötigen noch eine Datenquelle.</p></section>
 <section class="panel"><strong>Spiel analysieren</strong><label>Heimmannschaft</label><select id="home"></select><label>Auswärtsmannschaft</label><select id="away"></select><button id="calc">Wahrscheinlichkeiten berechnen</button><div id="result" class="hidden"><h2 id="fixture"></h2><div class="bar" id="bar"></div><div class="stats"><div><b id="p1"></b><div class="muted">Heimsieg</div></div><div><b id="px"></b><div class="muted">Remis</div></div><div><b id="p2"></b><div class="muted">Auswärtssieg</div></div></div><p id="detail"></p><div id="analysis" class="panel" style="margin:12px 0"></div><div id="absenceImpact" class="panel" style="margin:12px 0"></div><small id="disclaimer"></small></div></section>
 <section class="panel"><div class="row"><strong>Kommende Spiele & Prognosen</strong><span class="tag" id="count">0 Spiele</span></div><div id="matches" class="muted" style="padding-top:12px">Noch keine Daten geladen.</div></section><section class="panel"><strong>Team-News & Aufstellungen</strong><p class="muted">Verletzte, Sperren, voraussichtliche und bestätigte Startelf – nur mit belegbarer Datenquelle. Keine erfundenen Spielernamen.</p><label for="lineupMatch">Begegnung</label><select id="lineupMatch"></select><div id="lineupStatus" class="panel" style="margin:12px 0">Bitte zunächst aktuelle Ligadaten laden.</div><button id="lineupRefresh">Team-News aktualisieren</button><small>45 Minuten vor Anpfiff beginnt die automatische Prüfung auf bestätigte Aufstellungen, solange diese App geöffnet ist. Veröffentlichung hängt von der Datenquelle ab.</small></section><section class="panel"><strong>KI-Recherche: Aktuelle Mannschaftsmeldungen</strong><p class="muted">Öffentliche Nachrichtenüberschriften mit Quellenlinks. Die Meldungen sind Hinweise, keine verifizierten Verletzungen oder Sperren.</p><div id="researchStatus" class="muted">Recherche-Daten werden geladen …</div><div id="researchResults"></div><button id="researchReload">Nachrichten aktualisieren</button></section><section class="panel"><strong>Modell-Check</strong><p id="accuracy" class="muted">Nach dem Laden werden zurückliegende Prognosen geprüft.</p><small>Rücktest mit zeitlich getrennten Daten; keine Garantie für künftige Treffer.</small></section></main>
@@ -40,11 +40,37 @@ function renderAnalysis(h,a,f){
 
 
 /* Availability-aware Poisson scenario. Verified absences only; conservative illustrative weight. */
+function canonicalClub(name){
+ const n=String(name||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+ const aliases=[
+ ['bayern','bayernmunchen','bayernmunich','fcbayernmunchen'],
+ ['dortmund','borussiadortmund','bvb'],
+ ['leverkusen','bayer04leverkusen','bayerleverkusen'],
+ ['frankfurt','eintrachtfrankfurt'],
+ ['gladbach','borussiamonchengladbach','borussiamoenchengladbach','monchengladbach'],
+ ['koln','1fckoln','fckoln','cologne'],
+ ['hamburg','hamburgersv','hamburgsv'],
+ ['stpauli','fcstpauli'],
+ ['hoffenheim','tsg1899hoffenheim','tsghoffenheim'],
+ ['freiburg','scfreiburg'],
+ ['stuttgart','vfb stuttgart'.replace(/ /g,'')],
+ ['wolfsburg','vflwolfsburg'],
+ ['mainz','mainz05','fsvmainz05','1fsvmainz05'],
+ ['augsburg','fcaugsburg'],
+ ['unionberlin','1fcunionberlin','unionberlin'],
+ ['werderbremen','svwerderbremen','werderbremen'],
+ ['heidenheim','1fcheidenheim','1fcheidenheim1846'],
+ ['rb leipzig'.replace(/ /g,''),'rasenballsportleipzig','leipzig']
+ ];
+ for(const group of aliases)if(group.includes(n))return group[0];
+ return n;
+}
 function verifiedFixture(h,a){
- const fixture=games.find(g=>!g.matchIsFinished&&String(g.team1.teamId)===h.id&&String(g.team2.teamId)===a.id);
+ const fixture=games.find(g=>!g.matchIsFinished&&String(g.team1.teamId)===String(h.id)&&String(g.team2.teamId)===String(a.id));
  if(!fixture)return null;
- const n=v=>String(v||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[^a-z0-9]/g,'');
- return Object.values(newsCache).find(x=>x&&x.homeTeam&&x.awayTeam&&n(x.homeTeam)===n(h.name)&&n(x.awayTeam)===n(a.name)&&Math.abs(new Date(x.kickoff)-new Date(fixture.matchDateTimeUTC||fixture.matchDateTime))<7200000)||null;
+ const kick=new Date(fixture.matchDateTimeUTC||fixture.matchDateTime).getTime();
+ if(!Number.isFinite(kick))return null;
+ return Object.values(newsCache).find(x=>x&&x.homeTeam&&x.awayTeam&&canonicalClub(x.homeTeam)===canonicalClub(h.name)&&canonicalClub(x.awayTeam)===canonicalClub(a.name)&&Math.abs(new Date(x.kickoff).getTime()-kick)<7200000)||null;
 }
 function verifiedAbsences(side){
  if(!side||typeof side!=='object')return [];
