@@ -1,0 +1,177 @@
+{
+  "updatedAt": "2026-12-18T00:46:06.726571+00:00",
+  "source": "Bundesliga official matchday preview",
+  "sourceUrl": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+  "teams": {
+    "Bayern": {
+      "out": [
+        "Kane (ankle)",
+        "Kimmich (suspended)",
+        "Laimer (ankle)",
+        "Musiala (hamstring)",
+        "Neuer (foot)"
+      ],
+      "doubtful": []
+    },
+    "Bremen": {
+      "out": [
+        "Agu (muscular)",
+        "Alvero (calf)",
+        "Deman (foot)",
+        "Friedl (suspended)",
+        "Musah (hamstring)",
+        "Ndiaye (groin)",
+        "Regeer (concussion)",
+        "Stage (thigh)",
+        "Topp (knee)"
+      ],
+      "doubtful": []
+    },
+    "Leverkusen": {
+      "out": [
+        "Andrich (calf)",
+        "Eichhorn (match fitness)"
+      ],
+      "doubtful": [
+        "Boniface (ill)"
+      ]
+    },
+    "Frankfurt": {
+      "out": [
+        "Koch (thigh)"
+      ],
+      "doubtful": [
+        "Højlund (ankle)"
+      ]
+    },
+    "Augsburg": {
+      "out": [
+        "Gouweleeuw (muscular)"
+      ],
+      "doubtful": [
+        "Seol (ill)"
+      ]
+    },
+    "Paderborn": {
+      "out": [
+        "Curda (thigh)"
+      ],
+      "doubtful": []
+    },
+    "Mainz": {
+      "out": [
+        "Potulski (muscular)"
+      ],
+      "doubtful": [
+        "Kohr (ankle)"
+      ]
+    },
+    "Cologne": {
+      "out": [
+        "Castro-Montes (calf)",
+        "Dallinga (knee)",
+        "Hübers (knee)",
+        "Rondić (muscular)",
+        "Schmied (muscular)",
+        "Schwäbe (back)",
+        "Skhiri (ankle)",
+        "Van"
+      ],
+      "doubtful": []
+    },
+    "Elversberg": {
+      "out": [
+        "Seifert (ankle)"
+      ],
+      "doubtful": [
+        "Campbell (ankle)"
+      ]
+    },
+    "Hamburg": {
+      "out": [
+        "Muheim (calf)",
+        "Nadir (thigh)",
+        "Omari (ankle)"
+      ],
+      "doubtful": [
+        "Poulsen (calf)"
+      ]
+    },
+    "Leipzig": {
+      "out": [
+        "Guiu (hamstring)",
+        "Ouédraogo (shoulder)"
+      ],
+      "doubtful": [
+        "Lukeba (muscular)"
+      ]
+    },
+    "Dortmund": {
+      "out": [
+        "Can (knee)",
+        "Inácio (knee)",
+        "Kobel (knee)",
+        "Konstantelias (knee)",
+        "Nmecha (suspended)"
+      ],
+      "doubtful": [
+        "Lerma (muscular)"
+      ]
+    },
+    "Freiburg": {
+      "out": [
+        "Muslija (knee)"
+      ],
+      "doubtful": []
+    },
+    "Stuttgart": {
+      "out": [
+        "Chabot (hamstring)",
+        "Diehl (thigh)",
+        "Hendriks (foot)"
+      ],
+      "doubtful": []
+    },
+    "Union": {
+      "out": [
+        "Juranović (ill)",
+        "Köhn (suspended)",
+        "Markgraf (knee)",
+        "Nsoki (calf)",
+        "Skov (unspecified)"
+      ],
+      "doubtful": [
+        "Khedira (unspecified)"
+      ]
+    },
+    "Hoffenheim": {
+      "out": [
+        "Bernardo (muscular)",
+        "Burger (suspended)",
+        "De Cat (knee)",
+        "Gendrey (broken leg)",
+        "Hajdari (foot)"
+      ],
+      "doubtful": []
+    },
+    "Schalke": {
+      "out": [
+        "Dina Ebimbe (hamstring)",
+        "Højlund (Achilles)",
+        "Lasme (hamstring)",
+        "Siebeking (abdominals)"
+      ],
+      "doubtful": [
+        "Schallenberg (leg)"
+      ]
+    },
+    "Gladbach": {
+      "out": [
+        "Hashioka (muscular)",
+        "Leopold (knee)",
+        "Leszczyński (knee)"
+      ],
+      "doubtful": []
+    }
+  }
+}
