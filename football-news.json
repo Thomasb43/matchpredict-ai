@@ -1,15 +1,8 @@
 {
-  "updatedAt": "2026-12-18T00:46:06.549816+00:00",
+  "updatedAt": "2026-12-18T09:50:16.441101+00:00",
   "source": "Google News RSS headlines",
   "teams": {
-    "Bayern München": [
-      {
-        "title": "Nationalspieler Joshua Kimmich nach dem Urteil: „Extrem frustrierend“, Sperre bleibt - News zur deutschen Nationalmannschaft",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPT2d4dE5lb0k0bXVlOXkzQUtwTTd5b3VZcll0SjFsQ05nTm96RWJLNHF1UnRrTDRodzlkRlhJMnByZGk4VEVFU1B0MXhVTDVYOHlPcFdhMm5JS0ZoU2VKY0tiSFNWRWlIUWhaSkU2T2VLWXg4MEVPSEh5UHlxSFphRDA5QXluN3IwU2YySDFFZTRhYklyUmUzMTB0Qm8tN255QjYwQw?oc=5",
-        "published": "Fri, 11 Dec 2026 08:00:00 GMT",
-        "publisher": "News zur deutschen Nationalmannschaft"
-      }
-    ],
+    "Bayern München": [],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
     "RB Leipzig": [],
@@ -39,28 +32,13 @@
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
-    "Hamburger SV": [
-      {
-        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Thu, 17 Dec 2026 20:13:54 GMT",
-        "publisher": "HSV"
-      },
-      {
-        "title": "Nationalspieler Joshua Kimmich nach dem Urteil: „Extrem frustrierend“, Sperre bleibt - News zur deutschen Nationalmannschaft",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPT2d4dE5lb0k0bXVlOXkzQUtwTTd5b3VZcll0SjFsQ05nTm96RWJLNHF1UnRrTDRodzlkRlhJMnByZGk4VEVFU1B0MXhVTDVYOHlPcFdhMm5JS0ZoU2VKY0tiSFNWRWlIUWhaSkU2T2VLWXg4MEVPSEh5UHlxSFphRDA5QXluN3IwU2YySDFFZTRhYklyUmUzMTB0Qm8tN255QjYwQw?oc=5",
-        "published": "Fri, 11 Dec 2026 08:00:00 GMT",
-        "publisher": "News zur deutschen Nationalmannschaft"
-      }
-    ],
     "1. FC Köln": [],
     "Arsenal": [],
-    "Liverpool": [],
     "Manchester City": [],
-    "Real Madrid": [],
     "FC Barcelona": [],
     "Inter Mailand": [],
-    "Juventus": []
+    "Juventus": [],
+    "Paris Saint-Germain": []
   },
   "candidates": {
     "Bayern München": [],
@@ -79,14 +57,12 @@
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
-    "Hamburger SV": [],
     "1. FC Köln": [],
     "Arsenal": [],
-    "Liverpool": [],
     "Manchester City": [],
-    "Real Madrid": [],
     "FC Barcelona": [],
     "Inter Mailand": [],
-    "Juventus": []
+    "Juventus": [],
+    "Paris Saint-Germain": []
   }
 }
