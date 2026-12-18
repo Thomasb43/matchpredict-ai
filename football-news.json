@@ -1,14 +1,20 @@
 {
-  "updatedAt": "2026-12-18T09:50:16.441101+00:00",
+  "updatedAt": "2026-12-18T17:45:39.788332+00:00",
   "source": "Google News RSS headlines",
   "teams": {
-    "Bayern München": [],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
     "RB Leipzig": [],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [],
-    "Borussia Mönchengladbach": [],
+    "Borussia Mönchengladbach": [
+      {
+        "title": "Schalke Verletzte: alle Ausfälle aktuell - SchalkeTOTAL",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE10Q0c3c1hDbk9aeFJnNmJCbjA0OXlaZTRGZVBLMENWLVZxZ2cxcVlkazhtd1MwbHZibXFkakI0aHhtQXVzX2c3b3hib3lwMDJDNnYxQTJlTWFHQjdn?oc=5",
+        "published": "Fri, 18 Dec 2026 10:31:01 GMT",
+        "publisher": "SchalkeTOTAL"
+      }
+    ],
     "VfL Wolfsburg": [],
     "SC Freiburg": [],
     "TSG Hoffenheim": [],
@@ -32,16 +38,24 @@
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
-    "1. FC Köln": [],
+    "Hamburger SV": [
+      {
+        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
+        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
+        "published": "Thu, 17 Dec 2026 20:13:54 GMT",
+        "publisher": "HSV"
+      }
+    ],
     "Arsenal": [],
+    "Liverpool": [],
     "Manchester City": [],
+    "Real Madrid": [],
     "FC Barcelona": [],
     "Inter Mailand": [],
     "Juventus": [],
     "Paris Saint-Germain": []
   },
   "candidates": {
-    "Bayern München": [],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
     "RB Leipzig": [],
@@ -57,9 +71,11 @@
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
-    "1. FC Köln": [],
+    "Hamburger SV": [],
     "Arsenal": [],
+    "Liverpool": [],
     "Manchester City": [],
+    "Real Madrid": [],
     "FC Barcelona": [],
     "Inter Mailand": [],
     "Juventus": [],
