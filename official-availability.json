@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T17:45:39.950798+00:00",
+  "updatedAt": "2026-12-18T22:10:31.110470+00:00",
   "source": "Bundesliga official matchday preview",
   "sourceUrl": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
   "teams": {
@@ -9,18 +9,19 @@
         "Kimmich (suspended)",
         "Laimer (ankle)",
         "Musiala (hamstring)",
-        "Neuer (foot)"
+        "Neuer (foot)",
+        "Pavlović (illness)"
       ],
       "doubtful": []
     },
     "Bremen": {
       "out": [
-        "Agu (muscular)",
-        "Alvero (calf)",
+        "Alvero (ill)",
         "Deman (foot)",
         "Friedl (suspended)",
         "Musah (hamstring)",
         "Ndiaye (groin)",
+        "Quetant (ill)",
         "Regeer (concussion)",
         "Stage (thigh)",
         "Topp (knee)"
@@ -45,22 +46,20 @@
       ]
     },
     "Augsburg": {
-      "out": [
-        "Gouweleeuw (muscular)"
-      ],
-      "doubtful": [
-        "Seol (ill)"
-      ]
+      "out": [],
+      "doubtful": []
     },
     "Paderborn": {
       "out": [
-        "Curda (thigh)"
+        "Curda (thigh)",
+        "Gayret (knee)"
       ],
       "doubtful": []
     },
     "Mainz": {
       "out": [
-        "Potulski (muscular)"
+        "Potulski (muscular)",
+        "Sano (eye)"
       ],
       "doubtful": [
         "Kohr (ankle)"
@@ -90,11 +89,10 @@
     "Hamburg": {
       "out": [
         "Muheim (calf)",
-        "Nadir (thigh)",
         "Omari (ankle)"
       ],
       "doubtful": [
-        "Poulsen (calf)"
+        "Nadir (thigh)"
       ]
     },
     "Leipzig": {
@@ -137,8 +135,7 @@
         "Juranović (ill)",
         "Köhn (suspended)",
         "Markgraf (knee)",
-        "Nsoki (calf)",
-        "Skov (unspecified)"
+        "Nsoki (calf)"
       ],
       "doubtful": [
         "Khedira (unspecified)"

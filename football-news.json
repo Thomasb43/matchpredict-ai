@@ -1,7 +1,8 @@
 {
-  "updatedAt": "2026-12-18T17:45:39.788332+00:00",
+  "updatedAt": "2026-12-18T22:10:30.790046+00:00",
   "source": "Google News RSS headlines",
   "teams": {
+    "Bayern München": [],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
     "RB Leipzig": [],
@@ -23,7 +24,7 @@
       {
         "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Thu, 17 Dec 2026 20:13:54 GMT",
+        "published": "Fri, 18 Dec 2026 05:49:51 GMT",
         "publisher": "HSV"
       }
     ],
@@ -31,7 +32,7 @@
       {
         "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Thu, 17 Dec 2026 20:13:54 GMT",
+        "published": "Fri, 18 Dec 2026 05:49:51 GMT",
         "publisher": "HSV"
       }
     ],
@@ -42,10 +43,11 @@
       {
         "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Thu, 17 Dec 2026 20:13:54 GMT",
+        "published": "Fri, 18 Dec 2026 05:49:51 GMT",
         "publisher": "HSV"
       }
     ],
+    "1. FC Köln": [],
     "Arsenal": [],
     "Liverpool": [],
     "Manchester City": [],
@@ -56,6 +58,7 @@
     "Paris Saint-Germain": []
   },
   "candidates": {
+    "Bayern München": [],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
     "RB Leipzig": [],
@@ -72,6 +75,7 @@
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
     "Hamburger SV": [],
+    "1. FC Köln": [],
     "Arsenal": [],
     "Liverpool": [],
     "Manchester City": [],
