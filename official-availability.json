@@ -1,8 +1,62 @@
 {
-  "updatedAt": "2026-12-19T19:09:52.591565+00:00",
+  "updatedAt": "2026-12-19T23:55:30.155576+00:00",
   "source": "Bundesliga official matchday preview",
   "sourceUrl": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
   "teams": {
+    "Freiburg": {
+      "out": [
+        "Muslija (knee)"
+      ],
+      "doubtful": []
+    },
+    "Stuttgart": {
+      "out": [
+        "Chabot (hamstring)",
+        "Diehl (thigh)",
+        "Hendriks (foot)"
+      ],
+      "doubtful": []
+    },
+    "Union": {
+      "out": [
+        "Juranović (ill)",
+        "Köhn (suspended)",
+        "Markgraf (knee)",
+        "Nsoki (calf)"
+      ],
+      "doubtful": [
+        "Khedira (unspecified)"
+      ]
+    },
+    "Hoffenheim": {
+      "out": [
+        "Bernardo (muscular)",
+        "Burger (suspended)",
+        "De Cat (knee)",
+        "Gendrey (broken leg)",
+        "Hajdari (foot)"
+      ],
+      "doubtful": []
+    },
+    "Schalke": {
+      "out": [
+        "Dina Ebimbe (hamstring)",
+        "Højlund (Achilles)",
+        "Lasme (hamstring)",
+        "Siebeking (abdominals)"
+      ],
+      "doubtful": [
+        "Schallenberg (leg)"
+      ]
+    },
+    "Gladbach": {
+      "out": [
+        "Hashioka (muscular)",
+        "Leopold (knee)",
+        "Leszczyński (knee)"
+      ],
+      "doubtful": []
+    },
     "Leipzig": {
       "out": [
         "Guiu (hamstring)",
@@ -83,60 +137,6 @@
         "Muheim (calf)",
         "Nadir (thigh)",
         "Omari (ankle)"
-      ],
-      "doubtful": []
-    },
-    "Freiburg": {
-      "out": [
-        "Muslija (knee)"
-      ],
-      "doubtful": []
-    },
-    "Stuttgart": {
-      "out": [
-        "Chabot (hamstring)",
-        "Diehl (thigh)",
-        "Hendriks (foot)"
-      ],
-      "doubtful": []
-    },
-    "Union": {
-      "out": [
-        "Juranović (ill)",
-        "Köhn (suspended)",
-        "Markgraf (knee)",
-        "Nsoki (calf)"
-      ],
-      "doubtful": [
-        "Khedira (unspecified)"
-      ]
-    },
-    "Hoffenheim": {
-      "out": [
-        "Bernardo (muscular)",
-        "Burger (suspended)",
-        "De Cat (knee)",
-        "Gendrey (broken leg)",
-        "Hajdari (foot)"
-      ],
-      "doubtful": []
-    },
-    "Schalke": {
-      "out": [
-        "Dina Ebimbe (hamstring)",
-        "Højlund (Achilles)",
-        "Lasme (hamstring)",
-        "Siebeking (abdominals)"
-      ],
-      "doubtful": [
-        "Schallenberg (leg)"
-      ]
-    },
-    "Gladbach": {
-      "out": [
-        "Hashioka (muscular)",
-        "Leopold (knee)",
-        "Leszczyński (knee)"
       ],
       "doubtful": []
     },
