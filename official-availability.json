@@ -1,33 +1,8 @@
 {
-  "updatedAt": "2026-12-18T22:10:31.110470+00:00",
+  "updatedAt": "2026-12-19T05:26:57.219613+00:00",
   "source": "Bundesliga official matchday preview",
   "sourceUrl": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
   "teams": {
-    "Bayern": {
-      "out": [
-        "Kane (ankle)",
-        "Kimmich (suspended)",
-        "Laimer (ankle)",
-        "Musiala (hamstring)",
-        "Neuer (foot)",
-        "Pavlović (illness)"
-      ],
-      "doubtful": []
-    },
-    "Bremen": {
-      "out": [
-        "Alvero (ill)",
-        "Deman (foot)",
-        "Friedl (suspended)",
-        "Musah (hamstring)",
-        "Ndiaye (groin)",
-        "Quetant (ill)",
-        "Regeer (concussion)",
-        "Stage (thigh)",
-        "Topp (knee)"
-      ],
-      "doubtful": []
-    },
     "Leverkusen": {
       "out": [
         "Andrich (calf)",
@@ -167,6 +142,31 @@
         "Hashioka (muscular)",
         "Leopold (knee)",
         "Leszczyński (knee)"
+      ],
+      "doubtful": []
+    },
+    "Bayern": {
+      "out": [
+        "Kane (ankle)",
+        "Kimmich (suspended)",
+        "Laimer (ankle)",
+        "Musiala (hamstring)",
+        "Neuer (foot)",
+        "Pavlović (illness)"
+      ],
+      "doubtful": []
+    },
+    "Bremen": {
+      "out": [
+        "Alvero (ill)",
+        "Deman (foot)",
+        "Friedl (suspended)",
+        "Musah (hamstring)",
+        "Ndiaye (groin)",
+        "Quetant (ill)",
+        "Regeer (concussion)",
+        "Stage (thigh)",
+        "Topp (knee)"
       ],
       "doubtful": []
     }
