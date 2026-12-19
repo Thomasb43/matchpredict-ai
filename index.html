@@ -2,7 +2,7 @@
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071827"><title>MatchPredict AI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#071827;color:#f4f8fc;font:16px system-ui,-apple-system,sans-serif}header{padding:24px 18px;background:linear-gradient(135deg,#102d45,#064d48)}h1{margin:0;font-size:27px}small,.muted{color:#a7bac9}.wrap{max-width:760px;margin:auto;padding:16px}.panel{background:#10263a;border:1px solid #244359;border-radius:18px;padding:18px;margin:12px 0}label{display:block;color:#b6cfdf;font-size:13px;margin:14px 0 6px}select,button{width:100%;padding:13px;border-radius:11px;font-size:16px}select{background:#0b1c2b;color:white;border:1px solid #466277}button{background:#26c99a;color:#04291e;border:0;font-weight:750;margin-top:14px}button:disabled{opacity:.5}.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.bar{height:20px;display:flex;border-radius:12px;overflow:hidden;margin:16px 0 10px}.bar span:nth-child(1){background:#21bb84}.bar span:nth-child(2){background:#edb63c}.bar span:nth-child(3){background:#f36d6d}.stats{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:8px}.stats b{font-size:23px}.match{padding:13px;border-top:1px solid #2b4657;cursor:pointer}.match:hover{background:#193a4c}.tag{font-size:12px;background:#1a4354;padding:5px 9px;border-radius:10px}#message{font-size:13px;color:#c5d6e0}.hidden{display:none}footer{padding:20px;text-align:center;color:#8da7b7;font-size:12px}
-</style></head><body><header><div class="wrap"><h1>⚽ MatchPredict <span style="color:#29d6a5">AI</span></h1><div class="muted">Fußball-Analyse · Version 1.9.1 · keine Wett-App</div></div></header>
+</style></head><body><header><div class="wrap"><h1>⚽ MatchPredict <span style="color:#29d6a5">AI</span></h1><div class="muted">Fußball-Analyse · Version 1.9.2 (Test) · keine Wett-App</div></div></header>
 <main class="wrap"><section class="panel"><div class="row"><strong>Wettbewerb</strong><span class="tag" id="source">Datenstatus prüfen</span></div><label for="league">Liga auswählen</label><select id="league"><option value="bl1">🇩🇪 Bundesliga</option><option value="pl">🏴 Premier League</option><option value="pd">🇪🇸 La Liga</option><option value="sa">🇮🇹 Serie A</option><option value="fl1">🇫🇷 Ligue 1</option><option value="cl">🇪🇺 Champions League</option></select><button id="load">Aktuelle Daten laden</button><p id="message">Für die Bundesliga werden öffentliche Spieldaten von OpenLigaDB abgerufen. Weitere Ligen benötigen noch eine Datenquelle.</p></section>
 <section class="panel"><strong>Spiel analysieren</strong><label>Heimmannschaft</label><select id="home"></select><label>Auswärtsmannschaft</label><select id="away"></select><button id="calc">Wahrscheinlichkeiten berechnen</button><div id="result" class="hidden"><h2 id="fixture"></h2><div class="bar" id="bar"></div><div class="stats"><div><b id="p1"></b><div class="muted">Heimsieg</div></div><div><b id="px"></b><div class="muted">Remis</div></div><div><b id="p2"></b><div class="muted">Auswärtssieg</div></div></div><p id="detail"></p><div id="analysis" class="panel" style="margin:12px 0"></div><div id="absenceImpact" class="panel" style="margin:12px 0"></div><small id="disclaimer"></small></div></section>
 <section class="panel"><div class="row"><strong>Kommende Spiele & Prognosen</strong><span class="tag" id="count">0 Spiele</span></div><div id="matches" class="muted" style="padding-top:12px">Noch keine Daten geladen.</div></section><section class="panel"><strong>Team-News & Aufstellungen</strong><p class="muted">Verletzte, Sperren, voraussichtliche und bestätigte Startelf – nur mit belegbarer Datenquelle. Keine erfundenen Spielernamen.</p><label for="lineupMatch">Begegnung</label><select id="lineupMatch"></select><div id="lineupStatus" class="panel" style="margin:12px 0">Bitte zunächst aktuelle Ligadaten laden.</div><button id="lineupRefresh">Team-News aktualisieren</button><small>45 Minuten vor Anpfiff beginnt die automatische Prüfung auf bestätigte Aufstellungen, solange diese App geöffnet ist. Veröffentlichung hängt von der Datenquelle ab.</small></section><section class="panel"><strong>KI-Recherche: Aktuelle Mannschaftsmeldungen</strong><p class="muted">Öffentliche Nachrichtenüberschriften mit Quellenlinks. Die Meldungen sind Hinweise, keine verifizierten Verletzungen oder Sperren.</p><div id="researchStatus" class="muted">Recherche-Daten werden geladen …</div><div id="researchResults"></div><button id="researchReload">Nachrichten aktualisieren</button></section><section class="panel"><strong>Modell-Check</strong><p id="accuracy" class="muted">Nach dem Laden werden zurückliegende Prognosen geprüft.</p><small>Rücktest mit zeitlich getrennten Daten; keine Garantie für künftige Treffer.</small></section></main>
@@ -179,6 +179,19 @@ async function loadPublicFeed(name,previous=null) {
  return old?{data:old,origin:'memory'}:null;
 }
 function feedOrigin(state){return state?.origin==='repository'?'Aktueller Repository-Abruf':state?.origin==='snapshot'?'Veröffentlichte Ersatzkopie':state?.origin==='memory'?'Zuletzt geladener Stand':'Nicht verfügbar'}
+// A recent retrieval does not establish that the source article was updated.
+function officialSourceLabel(data,now=Date.now()){
+ const matchday=Number.isInteger(data?.matchday)&&data.matchday>=1&&data.matchday<=34?' · Spieltag '+data.matchday:' · Spieltag unbekannt';
+ const labels={modified:'Quellaktualisierung',article:'Artikeldatum',published:'Veröffentlichungsdatum'};
+ const label=typeof data?.sourceDateKind==='string'&&Object.prototype.hasOwnProperty.call(labels,data.sourceDateKind)?labels[data.sourceDateKind]:null;
+ const value=data?.sourceDate,stamp=typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)?Date.parse(value):NaN;
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date(now)).map(x=>[x.type,x.value]));
+ const today=Date.parse(parts.year+'-'+parts.month+'-'+parts.day);
+ if(!label||!Number.isFinite(stamp)||new Date(stamp).toISOString().slice(0,10)!==value||!Number.isFinite(today)||stamp>today)
+   return matchday+' · Quellstand unbekannt – Aktualität nicht bestätigt';
+ const formatted=value.split('-').reverse().join('.');
+ return matchday+' · '+label+': '+formatted+(today-stamp>=2*86400000?' · Quelle möglicherweise veraltet':'');
+}
 function safeBundesligaUrl(value){try{const u=new URL(value);return u.protocol==='https:'&&['www.bundesliga.com','bundesliga.com'].includes(u.hostname)?u.href:null}catch{return null}}
 
 function lineupFixtures(){const sel=$('lineupMatch');if(!sel)return;const next=games.filter(g=>!g.matchIsFinished&&g.matchDateTimeUTC&&new Date(g.matchDateTimeUTC)>new Date(Date.now()-7200000)).sort((a,b)=>new Date(a.matchDateTimeUTC)-new Date(b.matchDateTimeUTC)).slice(0,40);sel.innerHTML=next.map(g=>'<option value="'+g.matchID+'">'+escapeHtml(g.team1.teamName+' – '+g.team2.teamName)+' · '+new Date(g.matchDateTimeUTC).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'</option>').join('');if(!next.length)sel.innerHTML='<option value="">Keine bevorstehenden Spiele</option>';renderNews()}
@@ -234,6 +247,7 @@ function renderResearch(){
  const age=Date.now()-updated.getTime();
  const stale=!Number.isFinite(age)||age>24*3600000;
  const officialStale=!Number.isFinite(officialUpdated.getTime())||Date.now()-officialUpdated.getTime()>24*3600000;
+ const officialSource=officialSourceLabel(officialAvailability);
  for(const team of selected){
    const section=document.createElement('div');section.style.marginTop='16px';
    const heading=document.createElement('h3');heading.textContent=team.name;section.appendChild(heading);
@@ -241,7 +255,7 @@ function renderResearch(){
    if(official){
      const details=official[1],out=Array.isArray(details.out)?details.out:[],doubtful=Array.isArray(details.doubtful)?details.doubtful:[];
      const p=document.createElement('p');p.className='muted';
-     p.textContent='Bundesliga-Vorschau'+(officialStale?' (älterer Abruf – bitte prüfen)':'')+' · Ausfälle: '+(out.join(', ')||'Keine Angaben')+' · Fraglich: '+(doubtful.join(', ')||'Keine Angaben')+'. Stand des Abrufs: '+(Number.isFinite(officialUpdated.getTime())?officialUpdated.toLocaleString('de-DE'):'unbekannt')+'. Quelle und Zeitpunkt prüfen.';
+     p.textContent='Bundesliga-Vorschau'+officialSource+(officialStale?' · älterer Abruf – bitte prüfen':'')+' · Ausfälle: '+(out.join(', ')||'Keine Angaben')+' · Fraglich: '+(doubtful.join(', ')||'Keine Angaben')+'. Stand des Abrufs: '+(Number.isFinite(officialUpdated.getTime())?officialUpdated.toLocaleString('de-DE'):'unbekannt')+'. Angaben zur Vorschau, keine Live-Bestätigung.';
      section.appendChild(p);
      const url=safeBundesligaUrl(officialAvailability.sourceUrl);if(url){const link=document.createElement('a');link.href=url;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Offizielle Bundesliga-Vorschau öffnen';section.appendChild(link);}
    }
@@ -273,7 +287,7 @@ function renderResearch(){
    }
    list.appendChild(section);
  }
- status.textContent=(researchFeed?(stale?'Nachrichten möglicherweise veraltet. ':'')+'Recherche-Stand: '+updated.toLocaleString('de-DE')+' ('+feedOrigin(researchState)+') · '+total+' Quellenlinks.':'Nachrichtenfeed nicht verfügbar.')+' '+(officialAvailability?'Bundesliga-Vorschau: '+officialUpdated.toLocaleString('de-DE')+' ('+feedOrigin(officialState)+')'+(officialStale?' · möglicherweise veraltet.':'.'):'Bundesliga-Vorschau nicht verfügbar.')+' Schlagzeilen sind keine bestätigten Ausfälle.';
+ status.textContent=(researchFeed?(stale?'Nachrichten möglicherweise veraltet. ':'')+'Recherche-Stand: '+updated.toLocaleString('de-DE')+' ('+feedOrigin(researchState)+') · '+total+' Quellenlinks.':'Nachrichtenfeed nicht verfügbar.')+' '+(officialAvailability?'Bundesliga-Vorschau'+officialSource+' · Abruf: '+officialUpdated.toLocaleString('de-DE')+' ('+feedOrigin(officialState)+')'+(officialStale?' · älterer Abruf.':'.'):'Bundesliga-Vorschau nicht verfügbar.')+' Schlagzeilen sind keine bestätigten Ausfälle.';
 }
 $('researchReload').onclick=loadResearch;$('home').addEventListener('change',()=>{if(researchFeed||officialAvailability)renderResearch()});$('away').addEventListener('change',()=>{if(researchFeed||officialAvailability)renderResearch()});loadResearch();
 (function boot(){
