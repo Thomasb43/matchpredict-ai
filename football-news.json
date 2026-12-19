@@ -1,8 +1,15 @@
 {
-  "updatedAt": "2026-12-19T05:26:57.035231+00:00",
+  "updatedAt": "2026-12-19T12:29:47.099821+00:00",
   "source": "Google News RSS headlines",
   "teams": {
-    "Bayern München": [],
+    "Bayern München": [
+      {
+        "title": "Bayern-Aufstellung gegen Werder Bremen: Urbig im Tor, diese Stars müssen rotieren - Merkur.de",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd0NCVGFoM2o0d1ZXQ01ualhQOTB5WmVkN3dSVU0zNU1ldFBKUXR6R243cjVBSjdjenJIa3RISkpvWEZGQWFzZ29BU2xKMjRlWTRjX1FyM1dqaDc0dVlwWXlyOU1sWGdNS0JhZ3o1TGxZUHdUYmttN056X0V0enUybV9sUlRxUUd5bGxFNEUzMTNwYzJfZWpMWmxaa3F5U29qdU1GMjFrNktfbVRNMUpaVUlxR190NHRQMlFz?oc=5",
+        "published": "Fri, 18 Dec 2026 17:16:16 GMT",
+        "publisher": "Merkur.de"
+      }
+    ],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
     "RB Leipzig": [],
@@ -19,12 +26,19 @@
     "VfL Wolfsburg": [],
     "SC Freiburg": [],
     "TSG Hoffenheim": [],
-    "Werder Bremen": [],
+    "Werder Bremen": [
+      {
+        "title": "Bayern-Aufstellung gegen Werder Bremen: Urbig im Tor, diese Stars müssen rotieren - Merkur.de",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd0NCVGFoM2o0d1ZXQ01ualhQOTB5WmVkN3dSVU0zNU1ldFBKUXR6R243cjVBSjdjenJIa3RISkpvWEZGQWFzZ29BU2xKMjRlWTRjX1FyM1dqaDc0dVlwWXlyOU1sWGdNS0JhZ3o1TGxZUHdUYmttN056X0V0enUybV9sUlRxUUd5bGxFNEUzMTNwYzJfZWpMWmxaa3F5U29qdU1GMjFrNktfbVRNMUpaVUlxR190NHRQMlFz?oc=5",
+        "published": "Fri, 18 Dec 2026 17:16:16 GMT",
+        "publisher": "Merkur.de"
+      }
+    ],
     "1. FC Union Berlin": [
       {
         "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Fri, 18 Dec 2026 05:49:51 GMT",
+        "published": "Thu, 17 Dec 2026 08:00:00 GMT",
         "publisher": "HSV"
       }
     ],
@@ -32,7 +46,7 @@
       {
         "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Fri, 18 Dec 2026 05:49:51 GMT",
+        "published": "Thu, 17 Dec 2026 08:00:00 GMT",
         "publisher": "HSV"
       }
     ],
@@ -43,7 +57,7 @@
       {
         "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Fri, 18 Dec 2026 05:49:51 GMT",
+        "published": "Thu, 17 Dec 2026 08:00:00 GMT",
         "publisher": "HSV"
       }
     ],
