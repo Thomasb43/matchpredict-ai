@@ -1,27 +1,47 @@
 {
-  "updatedAt": "2026-12-19T12:29:47.378222+00:00",
+  "updatedAt": "2026-12-19T19:09:52.591565+00:00",
   "source": "Bundesliga official matchday preview",
   "sourceUrl": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
   "teams": {
+    "Leipzig": {
+      "out": [
+        "Guiu (hamstring)",
+        "Ouédraogo (shoulder)"
+      ],
+      "doubtful": []
+    },
+    "Dortmund": {
+      "out": [
+        "Can (knee)",
+        "Inácio (knee)",
+        "Lerma (muscular)",
+        "Kobel (knee)",
+        "Konstantelias (knee)",
+        "Nmecha (suspended)"
+      ],
+      "doubtful": []
+    },
     "Leverkusen": {
       "out": [
         "Andrich (calf)",
+        "Boniface (ill)",
         "Eichhorn (match fitness)"
       ],
-      "doubtful": [
-        "Boniface (ill)"
-      ]
+      "doubtful": []
     },
     "Frankfurt": {
       "out": [
+        "Atubolu (ill)",
+        "Götze (ill)",
         "Koch (thigh)"
       ],
-      "doubtful": [
-        "Højlund (ankle)"
-      ]
+      "doubtful": []
     },
     "Augsburg": {
-      "out": [],
+      "out": [
+        "Curda (thigh)",
+        "Gayret (knee)"
+      ],
       "doubtful": []
     },
     "Paderborn": {
@@ -33,12 +53,11 @@
     },
     "Mainz": {
       "out": [
+        "Kohr (ankle)",
         "Potulski (muscular)",
         "Sano (eye)"
       ],
-      "doubtful": [
-        "Kohr (ankle)"
-      ]
+      "doubtful": []
     },
     "Cologne": {
       "out": [
@@ -48,48 +67,24 @@
         "Rondić (muscular)",
         "Schmied (muscular)",
         "Schwäbe (back)",
-        "Skhiri (ankle)",
-        "Van"
+        "Skhiri (ankle)"
       ],
       "doubtful": []
     },
     "Elversberg": {
       "out": [
-        "Seifert (ankle)"
-      ],
-      "doubtful": [
         "Campbell (ankle)"
-      ]
+      ],
+      "doubtful": []
     },
     "Hamburg": {
       "out": [
+        "Heuer Fernandes (ill)",
         "Muheim (calf)",
+        "Nadir (thigh)",
         "Omari (ankle)"
       ],
-      "doubtful": [
-        "Nadir (thigh)"
-      ]
-    },
-    "Leipzig": {
-      "out": [
-        "Guiu (hamstring)",
-        "Ouédraogo (shoulder)"
-      ],
-      "doubtful": [
-        "Lukeba (muscular)"
-      ]
-    },
-    "Dortmund": {
-      "out": [
-        "Can (knee)",
-        "Inácio (knee)",
-        "Kobel (knee)",
-        "Konstantelias (knee)",
-        "Nmecha (suspended)"
-      ],
-      "doubtful": [
-        "Lerma (muscular)"
-      ]
+      "doubtful": []
     },
     "Freiburg": {
       "out": [
