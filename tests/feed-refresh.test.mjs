@@ -132,4 +132,14 @@ await check('Known old source date and matchday displayed with separate retrieva
  assert.match(text,/Stand des Abrufs:/);
  assert.match(els.researchStatus.textContent,/Veröffentlichungsdatum: 01.12.2026.*Abruf:/);
 });
+await check('RSS coverage explicitly distinguishes missing club from a completed empty search',()=>{
+ context.d={...news(),teams:{'Werder Bremen':[]}};
+ run('researchFeed=d;officialAvailability=null;renderResearch()');
+ const bremen=els.researchResults.children[0].children.map(x=>x.textContent).join(' ');
+ const schalke=els.researchResults.children[1].children.map(x=>x.textContent).join(' ');
+ assert.match(bremen,/keine passenden Meldungen gefunden/);
+ assert.match(schalke,/Keine RSS-Abdeckung für dieses Team/);
+ assert.doesNotMatch(schalke,/keine passenden Meldungen gefunden/);
+ assert.match(schalke,/nicht.*alle Spieler verfügbar/);
+});
 console.log(count+' regression tests passed');
