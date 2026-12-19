@@ -97,6 +97,55 @@ class PreviewTests(unittest.TestCase):
                     self.assertEqual(target.read_bytes(), b'{"previous":true}\n')
                     self.assertEqual(list(target.parent.iterdir()), [target])
 
+    def test_source_metadata_from_visible_article_date(self):
+        html = ("<title>Bundesliga Matchday 14 probable teams | Bundesliga</title>"
+                "<h1>Bundesliga Matchday <em>14</em> probable teams</h1>"
+                "<div><span>18.12.2026</span><span>4 min read</span></div>"
+                "<h2>Saturday, 19 December</h2>" + matchday())
+        self.assertEqual(official.preview_metadata(html),
+                         {"matchday": 14, "sourceDate": "2026-12-18", "sourceDateKind": "article"})
+
+    def test_explicit_update_preferred_over_display_and_publication(self):
+        html = ('<meta property="article:published_time" content="2026-12-15T12:04:00Z">'
+                '<meta property="article:modified_time" content="2026-12-18T23:30:00+01:00">'
+                '<h1>Bundesliga Matchday 14 probable teams</h1>17.12.2026 3 min read')
+        self.assertEqual(official.preview_metadata(html),
+                         {"matchday": 14, "sourceDate": "2026-12-18", "sourceDateKind": "modified"})
+
+    def test_publication_date_explicitly_labelled(self):
+        html = ('<meta property="article:published_time" content="2026-12-15">'
+                '<title>Bundesliga Matchday 14 probable teams</title>')
+        self.assertEqual(official.preview_metadata(html),
+                         {"matchday": 14, "sourceDate": "2026-12-15", "sourceDateKind": "published"})
+
+    def test_unknown_date_is_not_inferred_from_fixtures_or_fetch(self):
+        html = ('<h1>Bundesliga Matchday 14 probable teams</h1>'
+                '<h2>Saturday</h2>19.12.2026 4 min read' + matchday())
+        self.assertEqual(official.preview_metadata(html), {"matchday": 14})
+
+    def test_invalid_future_conflicting_and_unrelated_metadata(self):
+        h = '<h1>Bundesliga Matchday 14 probable teams</h1>'
+        for suffix in ("31.02.2026 4 min read", "01.01.2099 4 min read"):
+            self.assertEqual(official.preview_metadata(h + suffix), {"matchday": 14})
+        self.assertEqual(official.preview_metadata(
+            '<meta property="article:modified_time" content="2026-12-18">'
+            '<meta property="article:modified_time" content="2026-12-17">' + h), {"matchday": 14})
+        self.assertEqual(official.preview_metadata(
+            '<title>Bundesliga Matchday 13 probable teams</title>' + h), {})
+        self.assertEqual(official.preview_metadata(
+            '<meta property="article:modified_time" content="2026-12-18"><h1>Other article</h1>'), {})
+
+    def test_refresh_writes_source_date_separately_and_keeps_all_teams(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = pathlib.Path(folder) / "feed.json"
+            html = '<h1>Bundesliga Matchday 14 probable teams</h1>10.12.2026 4 min read' + matchday()
+            self.assertTrue(official.refresh(target, lambda: html))
+            result = json.loads(target.read_text())
+            self.assertEqual(result["sourceDate"], "2026-12-10")
+            self.assertEqual(result["matchday"], 14)
+            self.assertNotEqual(result["updatedAt"][:10], result["sourceDate"])
+            self.assertEqual(len(result["teams"]), 18)
+
     def test_complete_matchday_refresh_preserves_schema(self):
         with tempfile.TemporaryDirectory() as folder:
             target = pathlib.Path(folder) / "feed.json"

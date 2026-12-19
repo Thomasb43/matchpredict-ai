@@ -101,4 +101,35 @@ await check('A successful official feed does not assert availability for an unma
  assert.ok(schalke.children.some(x=>x.textContent.includes('Nachrichtenfeed nicht verfügbar')));
  assert.ok(!schalke.children.some(x=>x.textContent.includes('Ausfälle:')));
 });
+await check('Legacy and malformed source metadata never inherit the retrieval date',()=>{
+ const bad=[{}, {sourceDate:'2026-02-31',sourceDateKind:'article'}, {sourceDate:'2099-12-31',sourceDateKind:'modified'}, {sourceDate:'2026-12-18',sourceDateKind:'arbitrary'}, {sourceDate:'2026-12-18',sourceDateKind:{toString:null}}, {sourceDate:'2026-12-20',sourceDateKind:'article'}];
+ for(const d of bad){context.d={...official(),...d};assert.match(run("officialSourceLabel(d,Date.parse('2026-12-19T12:00:00Z'))"),/Quellstand unbekannt/)}
+});
+await check('Old article remains possibly stale after fresh download',()=>{
+ context.d={...official(),matchday:14,sourceDate:'2026-12-10',sourceDateKind:'article'};
+ const label=run("officialSourceLabel(d,Date.parse('2026-12-19T12:00:00Z'))");
+ assert.match(label,/Spieltag 14/);assert.match(label,/Artikeldatum: 10.12.2026/);assert.match(label,/Quelle möglicherweise veraltet/);
+});
+await check('Known recent article is not called a confirmed live line-up',()=>{
+ context.d={...official(),matchday:14,sourceDate:'2026-12-18',sourceDateKind:'modified'};
+ const label=run("officialSourceLabel(d,Date.parse('2026-12-19T12:00:00Z'))");
+ assert.match(label,/Quellaktualisierung: 18.12.2026/);assert.doesNotMatch(label,/veraltet|bestätigt/);
+});
+await check('Berlin calendar day handles the source date just after local midnight',()=>{
+ context.d={...official(),matchday:14,sourceDate:'2026-12-19',sourceDateKind:'article'};
+ assert.match(run("officialSourceLabel(d,Date.parse('2026-12-18T23:30:00Z'))"),/Artikeldatum: 19.12.2026/);
+});
+await check('Unknown source and repository arrival shown separately in legacy team view',()=>{
+ context.d=official();run('officialAvailability=d;renderResearch()');
+ const text=els.researchResults.children[0].children.map(x=>x.textContent).join(' ');
+ assert.match(text,/Quellstand unbekannt/);assert.match(text,/Stand des Abrufs:/);assert.match(text,/keine Live-Bestätigung/);
+ assert.match(els.researchStatus.textContent,/Quellstand unbekannt.*Abruf:/);
+});
+await check('Known old source date and matchday displayed with separate retrieval status',()=>{
+ context.d={...official(),matchday:14,sourceDate:'2026-12-01',sourceDateKind:'published'};run('officialAvailability=d;renderResearch()');
+ const text=els.researchResults.children[0].children.map(x=>x.textContent).join(' ');
+ assert.match(text,/Spieltag 14.*Veröffentlichungsdatum: 01.12.2026.*Quelle möglicherweise veraltet/);
+ assert.match(text,/Stand des Abrufs:/);
+ assert.match(els.researchStatus.textContent,/Veröffentlichungsdatum: 01.12.2026.*Abruf:/);
+});
 console.log(count+' regression tests passed');

@@ -138,6 +138,107 @@ def parse_preview(body):
     return data
 
 
+
+# Only explicit dates associated with the article are eligible. Never use the
+# HTTP fetch time or the dates of the individual fixtures as the article date.
+class PreviewMetadata(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.heading = None
+        self.title = None
+        self.capture = None
+        self.parts = []
+        self.after_heading = None
+        self.meta = {"article:modified_time": [], "article:published_time": []}
+        self.hidden = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in {"script", "style"}:
+            self.hidden += 1
+        if self.hidden:
+            return
+        if tag in {"h1", "title"}:
+            self.capture = tag
+            self.parts = []
+        elif tag == "meta":
+            a = dict(attrs)
+            key = (a.get("property") or "").lower()
+            if key in self.meta:
+                self.meta[key].append(a.get("content") or "")
+        elif tag in {"h2", "h3"} and self.after_heading is not None:
+            # Stop before the fixture/summary headings.
+            if len(self.after_heading) < 256:
+                self.after_heading += " " * (256 - len(self.after_heading))
+
+    def handle_endtag(self, tag):
+        if tag in {"script", "style"}:
+            self.hidden = max(0, self.hidden - 1)
+            return
+        if not self.hidden and self.capture == tag:
+            value = " ".join("".join(self.parts).split())
+            if tag == "h1" and self.heading is None:
+                self.heading = value
+                self.after_heading = ""
+            elif tag == "title":
+                self.title = value
+            self.capture = None
+
+    def handle_data(self, data):
+        if self.hidden:
+            return
+        if self.capture:
+            self.parts.append(data)
+        elif self.after_heading is not None and len(self.after_heading) < 256:
+            self.after_heading += data[:256 - len(self.after_heading)] + " "
+
+
+def valid_source_date(value):
+    """Return a real calendar date or None, tolerating the source's local day."""
+    try:
+        # Metadata may contain a date or ISO-8601 datetime, not relative times.
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            date = datetime.date.fromisoformat(value)
+        else:
+            stamp = datetime.datetime.fromisoformat(value)
+            if stamp.tzinfo is None:
+                return None
+            date = stamp.date()
+        if date > datetime.datetime.now(datetime.timezone.utc).date() + datetime.timedelta(days=1):
+            return None
+        return date.isoformat()
+    except (TypeError, ValueError):
+        return None
+
+
+def preview_metadata(body):
+    parser = PreviewMetadata()
+    parser.feed(body)
+    parser.close()
+    result = {}
+    pattern = r"\bBundesliga Matchday ([1-9]|[12][0-9]|3[0-4]) probable teams\b"
+    days = {int(m.group(1)) for value in (parser.heading, parser.title)
+            if value and (m := re.search(pattern, value, re.I))}
+    if len(days) != 1:
+        return result
+    result["matchday"] = days.pop()
+    # Modified time is explicit when present. If not, the visible article date
+    # (as shown next to the read time) is preferred over publication metadata.
+    visible = re.match(r"^\s*(\d{2})\.(\d{2})\.(\d{4})\s+\d+\s+min read\b",
+                       parser.after_heading or "", re.I)
+    visible_value = (f"{visible[3]}-{visible[2]}-{visible[1]}" if visible else "")
+    candidates = [
+        ("modified", parser.meta["article:modified_time"]),
+        ("article", [visible_value] if visible else []),
+        ("published", parser.meta["article:published_time"]),
+    ]
+    for kind, values in candidates:
+        dates = {valid_source_date(value) for value in values}
+        if len(dates) == 1 and None not in dates:
+            result.update(sourceDate=dates.pop(), sourceDateKind=kind)
+            break
+    return result
+
+
 def fetch_preview():
     req = urllib.request.Request(
         URL, headers={"User-Agent": "Mozilla/5.0 (compatible; MatchPredictAI/1.9; public football preview)"}
@@ -151,7 +252,8 @@ def fetch_preview():
 
 def refresh(target=ROOT / "official-availability.json", fetch=fetch_preview):
     try:
-        data = parse_preview(fetch())
+        body = fetch()
+        data = parse_preview(body)
         if len(data) != EXPECTED_CLUBS:
             raise ValueError(f"Incomplete matchday: {len(data)}/{EXPECTED_CLUBS} clubs")
         output = {
@@ -159,6 +261,7 @@ def refresh(target=ROOT / "official-availability.json", fetch=fetch_preview):
             "source": "Bundesliga official matchday preview",
             "sourceUrl": URL,
             "teams": data,
+            **preview_metadata(body),
         }
         # Write beside the old file, replace only after a complete valid write.
         with tempfile.NamedTemporaryFile(
