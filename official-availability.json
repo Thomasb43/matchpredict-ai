@@ -1,19 +1,23 @@
 {
-  "updatedAt": "2026-12-20T12:36:28.491108+00:00",
+  "updatedAt": "2026-12-20T19:24:20.260350+00:00",
   "source": "Bundesliga official matchday preview",
   "sourceUrl": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
   "teams": {
-    "Freiburg": {
+    "Schalke": {
       "out": [
-        "Muslija (knee)"
+        "V. Becker (ill)",
+        "Dina Ebimbe (hamstring)",
+        "Gosens (knee)",
+        "Højlund (Achilles)",
+        "Lasme (hamstring)",
+        "Siebeking (abdominals)"
       ],
       "doubtful": []
     },
-    "Stuttgart": {
+    "Gladbach": {
       "out": [
-        "Chabot (hamstring)",
-        "Diehl (thigh)",
-        "Hendriks (foot)"
+        "Hashioka (muscular)",
+        "Leopold (knee)"
       ],
       "doubtful": []
     },
@@ -22,11 +26,11 @@
         "Juranović (ill)",
         "Köhn (suspended)",
         "Markgraf (knee)",
-        "Nsoki (calf)"
-      ],
-      "doubtful": [
+        "Nsoki (calf)",
+        "Skov (unspecified)",
         "Khedira (unspecified)"
-      ]
+      ],
+      "doubtful": []
     },
     "Hoffenheim": {
       "out": [
@@ -38,22 +42,17 @@
       ],
       "doubtful": []
     },
-    "Schalke": {
+    "Freiburg": {
       "out": [
-        "Dina Ebimbe (hamstring)",
-        "Højlund (Achilles)",
-        "Lasme (hamstring)",
-        "Siebeking (abdominals)"
+        "Muslija (knee)"
       ],
-      "doubtful": [
-        "Schallenberg (leg)"
-      ]
+      "doubtful": []
     },
-    "Gladbach": {
+    "Stuttgart": {
       "out": [
-        "Hashioka (muscular)",
-        "Leopold (knee)",
-        "Leszczyński (knee)"
+        "Chabot (hamstring)",
+        "Diehl (thigh)",
+        "Hendriks (foot)"
       ],
       "doubtful": []
     },
