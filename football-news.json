@@ -1,14 +1,30 @@
 {
-  "updatedAt": "2026-12-20T05:16:25.553010+00:00",
+  "updatedAt": "2026-12-20T12:36:28.241911+00:00",
   "source": "Google News RSS headlines",
   "teams": {
-    "Bayern München": [],
+    "Bayern München": [
+      {
+        "title": "Bayern-Aufstellung gegen Werder Bremen: Urbig im Tor, diese Stars müssen rotieren - Merkur.de",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd0NCVGFoM2o0d1ZXQ01ualhQOTB5WmVkN3dSVU0zNU1ldFBKUXR6R243cjVBSjdjenJIa3RISkpvWEZGQWFzZ29BU2xKMjRlWTRjX1FyM1dqaDc0dVlwWXlyOU1sWGdNS0JhZ3o1TGxZUHdUYmttN056X0V0enUybV9sUlRxUUd5bGxFNEUzMTNwYzJfZWpMWmxaa3F5U29qdU1GMjFrNktfbVRNMUpaVUlxR190NHRQMlFz?oc=5",
+        "published": "Fri, 18 Dec 2026 17:16:16 GMT",
+        "publisher": "Merkur.de"
+      }
+    ],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
     "RB Leipzig": [],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [],
+    "Borussia Mönchengladbach": [
+      {
+        "title": "Schalke Verletzte: alle Ausfälle aktuell - SchalkeTOTAL",
+        "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE10Q0c3c1hDbk9aeFJnNmJCbjA0OXlaZTRGZVBLMENWLVZxZ2cxcVlkazhtd1MwbHZibXFkakI0aHhtQXVzX2c3b3hib3lwMDJDNnYxQTJlTWFHQjdn?oc=5",
+        "published": "Sun, 20 Dec 2026 07:30:40 GMT",
+        "publisher": "SchalkeTOTAL"
+      }
+    ],
     "VfL Wolfsburg": [],
+    "SC Freiburg": [],
     "TSG Hoffenheim": [],
     "Werder Bremen": [
       {
@@ -46,6 +62,7 @@
       }
     ],
     "1. FC Köln": [],
+    "Arsenal": [],
     "Liverpool": [],
     "Manchester City": [],
     "Real Madrid": [],
@@ -61,7 +78,9 @@
     "RB Leipzig": [],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [],
+    "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
+    "SC Freiburg": [],
     "TSG Hoffenheim": [],
     "Werder Bremen": [],
     "1. FC Union Berlin": [],
@@ -71,6 +90,7 @@
     "FC St. Pauli": [],
     "Hamburger SV": [],
     "1. FC Köln": [],
+    "Arsenal": [],
     "Liverpool": [],
     "Manchester City": [],
     "Real Madrid": [],
