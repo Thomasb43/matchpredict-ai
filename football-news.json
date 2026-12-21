@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21T00:29:32.129895+00:00",
+  "updatedAt": "2026-12-21T10:51:47.609926+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [],
@@ -27,33 +27,12 @@
         "publisher": "Merkur.de"
       }
     ],
-    "1. FC Union Berlin": [
-      {
-        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Thu, 17 Dec 2026 08:00:00 GMT",
-        "publisher": "HSV"
-      }
-    ],
-    "1. FSV Mainz 05": [
-      {
-        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Thu, 17 Dec 2026 08:00:00 GMT",
-        "publisher": "HSV"
-      }
-    ],
+    "1. FC Union Berlin": [],
+    "1. FSV Mainz 05": [],
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
-    "Hamburger SV": [
-      {
-        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Thu, 17 Dec 2026 08:00:00 GMT",
-        "publisher": "HSV"
-      }
-    ],
+    "Hamburger SV": [],
     "1. FC Köln": [],
     "Arsenal": [],
     "Liverpool": [],
