@@ -1,21 +1,35 @@
 {
-  "updatedAt": "2026-12-21T10:51:47.609926+00:00",
+  "updatedAt": "2026-12-21T21:09:49.297048+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [],
-    "Borussia Dortmund": [],
+    "Borussia Dortmund": [
+      {
+        "title": "Aktuelles zur Personalsituation - RB Leipzig",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdksyZFdmZnZ6X1ZzOXAtSGhiOE4wamFYTzh6RmEwdUk0aEsxN2p3STV0YTZnMWRCejJac1NFOWdtMDZGXzRGWkc2QklLTzFNVW1UaWFiMGhYZ3JzczE4SXlYNVJMNllCbzBzODVOT2V4WUw3RjZRb3Q3aHowVi01bTh4RTlOVnBoMlMtUDFTZEs4QU5MS2dLaVZVMG5scmJB?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "publisher": "RB Leipzig"
+      }
+    ],
     "Bayer Leverkusen": [],
-    "RB Leipzig": [],
+    "RB Leipzig": [
+      {
+        "title": "Aktuelles zur Personalsituation - RB Leipzig",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdksyZFdmZnZ6X1ZzOXAtSGhiOE4wamFYTzh6RmEwdUk0aEsxN2p3STV0YTZnMWRCejJac1NFOWdtMDZGXzRGWkc2QklLTzFNVW1UaWFiMGhYZ3JzczE4SXlYNVJMNllCbzBzODVOT2V4WUw3RjZRb3Q3aHowVi01bTh4RTlOVnBoMlMtUDFTZEs4QU5MS2dLaVZVMG5scmJB?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "publisher": "RB Leipzig"
+      }
+    ],
     "VfB Stuttgart": [],
-    "Eintracht Frankfurt": [],
-    "Borussia Mönchengladbach": [
+    "Eintracht Frankfurt": [
       {
         "title": "Schalke Verletzte: alle Ausfälle aktuell - SchalkeTOTAL",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE10Q0c3c1hDbk9aeFJnNmJCbjA0OXlaZTRGZVBLMENWLVZxZ2cxcVlkazhtd1MwbHZibXFkakI0aHhtQXVzX2c3b3hib3lwMDJDNnYxQTJlTWFHQjdn?oc=5",
-        "published": "Sun, 20 Dec 2026 07:30:40 GMT",
+        "published": "Mon, 21 Dec 2026 12:01:57 GMT",
         "publisher": "SchalkeTOTAL"
       }
     ],
+    "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
     "SC Freiburg": [],
     "TSG Hoffenheim": [],
@@ -27,12 +41,40 @@
         "publisher": "Merkur.de"
       }
     ],
-    "1. FC Union Berlin": [],
-    "1. FSV Mainz 05": [],
+    "1. FC Union Berlin": [
+      {
+        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
+        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
+        "published": "Mon, 21 Dec 2026 13:26:02 GMT",
+        "publisher": "HSV"
+      }
+    ],
+    "1. FSV Mainz 05": [
+      {
+        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
+        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
+        "published": "Mon, 21 Dec 2026 13:26:02 GMT",
+        "publisher": "HSV"
+      }
+    ],
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
-    "FC St. Pauli": [],
-    "Hamburger SV": [],
+    "FC St. Pauli": [
+      {
+        "title": "Aktuelles zur Personalsituation - RB Leipzig",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdksyZFdmZnZ6X1ZzOXAtSGhiOE4wamFYTzh6RmEwdUk0aEsxN2p3STV0YTZnMWRCejJac1NFOWdtMDZGXzRGWkc2QklLTzFNVW1UaWFiMGhYZ3JzczE4SXlYNVJMNllCbzBzODVOT2V4WUw3RjZRb3Q3aHowVi01bTh4RTlOVnBoMlMtUDFTZEs4QU5MS2dLaVZVMG5scmJB?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "publisher": "RB Leipzig"
+      }
+    ],
+    "Hamburger SV": [
+      {
+        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
+        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
+        "published": "Mon, 21 Dec 2026 13:26:02 GMT",
+        "publisher": "HSV"
+      }
+    ],
     "1. FC Köln": [],
     "Arsenal": [],
     "Liverpool": [],
