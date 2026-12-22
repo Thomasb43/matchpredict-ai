@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T02:44:26.853477+00:00",
+  "updatedAt": "2026-12-22T10:28:56.584528+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [
@@ -54,13 +54,19 @@
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
         "published": "Tue, 22 Dec 2026 00:38:44 GMT",
         "publisher": "HSV"
+      },
+      {
+        "title": "Derrick Köhn: Alter, Größe, Statistik & Verletzung - Bundesliga Tipphilfe",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9nVzR1VFJwNzVNeXZRcmd4MEV3YmNJc2dHZjBKazRFb1J6QUdOeTlRSy1CRXdOa1J2ZWN2U1VsdU1HNm5wcy1QXzRNQjFFWmgwU3pfWHRsaERVa3BhZ3FpeQ?oc=5",
+        "published": "Tue, 22 Dec 2026 02:52:24 GMT",
+        "publisher": "Bundesliga Tipphilfe"
       }
     ],
     "1. FSV Mainz 05": [
       {
         "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
         "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Mon, 21 Dec 2026 22:44:48 GMT",
+        "published": "Tue, 22 Dec 2026 04:55:53 GMT",
         "publisher": "HSV"
       }
     ],
@@ -72,14 +78,6 @@
         "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdksyZFdmZnZ6X1ZzOXAtSGhiOE4wamFYTzh6RmEwdUk0aEsxN2p3STV0YTZnMWRCejJac1NFOWdtMDZGXzRGWkc2QklLTzFNVW1UaWFiMGhYZ3JzczE4SXlYNVJMNllCbzBzODVOT2V4WUw3RjZRb3Q3aHowVi01bTh4RTlOVnBoMlMtUDFTZEs4QU5MS2dLaVZVMG5scmJB?oc=5",
         "published": "Sat, 19 Dec 2026 08:00:00 GMT",
         "publisher": "RB Leipzig"
-      }
-    ],
-    "Hamburger SV": [
-      {
-        "title": "HSV-Splitter – der Liveticker rund um die Rothosen - HSV",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5UYnZmS3AxQi1oUzNxMDdZdDdDVFItNUJiVjdHSURDbWxQbVVfVUowYm84S2l1eGNDLUctOEhWME5lS0dYbFhpTWJ4eU4?oc=5",
-        "published": "Mon, 21 Dec 2026 22:44:48 GMT",
-        "publisher": "HSV"
       }
     ],
     "1. FC Köln": [],
@@ -109,7 +107,6 @@
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
-    "Hamburger SV": [],
     "1. FC Köln": [],
     "Arsenal": [],
     "Liverpool": [],
