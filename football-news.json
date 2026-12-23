@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T10:24:20.724570+00:00",
+  "updatedAt": "2026-12-23T19:07:39.962052+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [
@@ -12,13 +12,20 @@
     ],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
-    "RB Leipzig": [],
+    "RB Leipzig": [
+      {
+        "title": "Aktuelles zur Personalsituation - RB Leipzig",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdksyZFdmZnZ6X1ZzOXAtSGhiOE4wamFYTzh6RmEwdUk0aEsxN2p3STV0YTZnMWRCejJac1NFOWdtMDZGXzRGWkc2QklLTzFNVW1UaWFiMGhYZ3JzczE4SXlYNVJMNllCbzBzODVOT2V4WUw3RjZRb3Q3aHowVi01bTh4RTlOVnBoMlMtUDFTZEs4QU5MS2dLaVZVMG5scmJB?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "publisher": "RB Leipzig"
+      }
+    ],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [
       {
         "title": "Schalke Verletzte: alle Ausfälle aktuell - SchalkeTOTAL",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE10Q0c3c1hDbk9aeFJnNmJCbjA0OXlaZTRGZVBLMENWLVZxZ2cxcVlkazhtd1MwbHZibXFkakI0aHhtQXVzX2c3b3hib3lwMDJDNnYxQTJlTWFHQjdn?oc=5",
-        "published": "Tue, 22 Dec 2026 19:54:29 GMT",
+        "published": "Wed, 23 Dec 2026 09:00:55 GMT",
         "publisher": "SchalkeTOTAL"
       }
     ],
@@ -45,7 +52,14 @@
     "1. FSV Mainz 05": [],
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
-    "FC St. Pauli": [],
+    "FC St. Pauli": [
+      {
+        "title": "Aktuelles zur Personalsituation - RB Leipzig",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdksyZFdmZnZ6X1ZzOXAtSGhiOE4wamFYTzh6RmEwdUk0aEsxN2p3STV0YTZnMWRCejJac1NFOWdtMDZGXzRGWkc2QklLTzFNVW1UaWFiMGhYZ3JzczE4SXlYNVJMNllCbzBzODVOT2V4WUw3RjZRb3Q3aHowVi01bTh4RTlOVnBoMlMtUDFTZEs4QU5MS2dLaVZVMG5scmJB?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "publisher": "RB Leipzig"
+      }
+    ],
     "Hamburger SV": [],
     "1. FC Köln": [],
     "Arsenal": [],
