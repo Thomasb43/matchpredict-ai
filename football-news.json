@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23T19:07:39.962052+00:00",
+  "updatedAt": "2026-12-24T01:33:51.745989+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [
@@ -10,8 +10,22 @@
         "publisher": "Merkur.de"
       }
     ],
-    "Borussia Dortmund": [],
-    "Bayer Leverkusen": [],
+    "Borussia Dortmund": [
+      {
+        "title": "Aktuelles zur Personalsituation - RB Leipzig",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdksyZFdmZnZ6X1ZzOXAtSGhiOE4wamFYTzh6RmEwdUk0aEsxN2p3STV0YTZnMWRCejJac1NFOWdtMDZGXzRGWkc2QklLTzFNVW1UaWFiMGhYZ3JzczE4SXlYNVJMNllCbzBzODVOT2V4WUw3RjZRb3Q3aHowVi01bTh4RTlOVnBoMlMtUDFTZEs4QU5MS2dLaVZVMG5scmJB?oc=5",
+        "published": "Sat, 19 Dec 2026 08:00:00 GMT",
+        "publisher": "RB Leipzig"
+      }
+    ],
+    "Bayer Leverkusen": [
+      {
+        "title": "Bayern-Aufstellung gegen Werder Bremen: Urbig im Tor, diese Stars müssen rotieren - Merkur.de",
+        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd0NCVGFoM2o0d1ZXQ01ualhQOTB5WmVkN3dSVU0zNU1ldFBKUXR6R243cjVBSjdjenJIa3RISkpvWEZGQWFzZ29BU2xKMjRlWTRjX1FyM1dqaDc0dVlwWXlyOU1sWGdNS0JhZ3o1TGxZUHdUYmttN056X0V0enUybV9sUlRxUUd5bGxFNEUzMTNwYzJfZWpMWmxaa3F5U29qdU1GMjFrNktfbVRNMUpaVUlxR190NHRQMlFz?oc=5",
+        "published": "Fri, 18 Dec 2026 17:16:16 GMT",
+        "publisher": "Merkur.de"
+      }
+    ],
     "RB Leipzig": [
       {
         "title": "Aktuelles zur Personalsituation - RB Leipzig",
@@ -45,7 +59,7 @@
       {
         "title": "Derrick Köhn: Alter, Größe, Statistik & Verletzung - Bundesliga Tipphilfe",
         "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9nVzR1VFJwNzVNeXZRcmd4MEV3YmNJc2dHZjBKazRFb1J6QUdOeTlRSy1CRXdOa1J2ZWN2U1VsdU1HNm5wcy1QXzRNQjFFWmgwU3pfWHRsaERVa3BhZ3FpeQ?oc=5",
-        "published": "Tue, 22 Dec 2026 02:52:24 GMT",
+        "published": "Fri, 18 Dec 2026 16:28:46 GMT",
         "publisher": "Bundesliga Tipphilfe"
       }
     ],
