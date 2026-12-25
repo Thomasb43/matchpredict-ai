@@ -1,15 +1,8 @@
 {
-  "updatedAt": "2026-12-25T10:47:16.297007+00:00",
+  "updatedAt": "2026-12-25T18:49:25.483935+00:00",
   "source": "Google News RSS headlines",
   "teams": {
-    "Bayern München": [
-      {
-        "title": "Bayern-Aufstellung gegen Werder Bremen: Urbig im Tor, diese Stars müssen rotieren - Merkur.de",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd0NCVGFoM2o0d1ZXQ01ualhQOTB5WmVkN3dSVU0zNU1ldFBKUXR6R243cjVBSjdjenJIa3RISkpvWEZGQWFzZ29BU2xKMjRlWTRjX1FyM1dqaDc0dVlwWXlyOU1sWGdNS0JhZ3o1TGxZUHdUYmttN056X0V0enUybV9sUlRxUUd5bGxFNEUzMTNwYzJfZWpMWmxaa3F5U29qdU1GMjFrNktfbVRNMUpaVUlxR190NHRQMlFz?oc=5",
-        "published": "Fri, 18 Dec 2026 17:16:16 GMT",
-        "publisher": "Merkur.de"
-      }
-    ],
+    "Bayern München": [],
     "Borussia Dortmund": [],
     "Bayer Leverkusen": [],
     "RB Leipzig": [],
@@ -25,14 +18,8 @@
     "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
     "SC Freiburg": [],
-    "Werder Bremen": [
-      {
-        "title": "Bayern-Aufstellung gegen Werder Bremen: Urbig im Tor, diese Stars müssen rotieren - Merkur.de",
-        "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQd0NCVGFoM2o0d1ZXQ01ualhQOTB5WmVkN3dSVU0zNU1ldFBKUXR6R243cjVBSjdjenJIa3RISkpvWEZGQWFzZ29BU2xKMjRlWTRjX1FyM1dqaDc0dVlwWXlyOU1sWGdNS0JhZ3o1TGxZUHdUYmttN056X0V0enUybV9sUlRxUUd5bGxFNEUzMTNwYzJfZWpMWmxaa3F5U29qdU1GMjFrNktfbVRNMUpaVUlxR190NHRQMlFz?oc=5",
-        "published": "Fri, 18 Dec 2026 17:16:16 GMT",
-        "publisher": "Merkur.de"
-      }
-    ],
+    "TSG Hoffenheim": [],
+    "Werder Bremen": [],
     "1. FC Union Berlin": [
       {
         "title": "Rani Khedira: Alter, Größe, Statistik & Verletzung - Bundesliga Tipphilfe",
@@ -48,6 +35,7 @@
       }
     ],
     "1. FSV Mainz 05": [],
+    "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
     "Hamburger SV": [],
@@ -71,9 +59,11 @@
     "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
     "SC Freiburg": [],
+    "TSG Hoffenheim": [],
     "Werder Bremen": [],
     "1. FC Union Berlin": [],
     "1. FSV Mainz 05": [],
+    "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
     "Hamburger SV": [],
