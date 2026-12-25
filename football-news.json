@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T01:26:20.899681+00:00",
+  "updatedAt": "2026-12-25T10:47:16.297007+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [
@@ -11,19 +11,20 @@
       }
     ],
     "Borussia Dortmund": [],
+    "Bayer Leverkusen": [],
     "RB Leipzig": [],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [
       {
         "title": "Schalke Verletzte: alle Ausfälle aktuell - SchalkeTOTAL",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE10Q0c3c1hDbk9aeFJnNmJCbjA0OXlaZTRGZVBLMENWLVZxZ2cxcVlkazhtd1MwbHZibXFkakI0aHhtQXVzX2c3b3hib3lwMDJDNnYxQTJlTWFHQjdn?oc=5",
-        "published": "Wed, 23 Dec 2026 19:17:03 GMT",
+        "published": "Thu, 24 Dec 2026 17:08:21 GMT",
         "publisher": "SchalkeTOTAL"
       }
     ],
     "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
-    "TSG Hoffenheim": [],
+    "SC Freiburg": [],
     "Werder Bremen": [
       {
         "title": "Bayern-Aufstellung gegen Werder Bremen: Urbig im Tor, diese Stars müssen rotieren - Merkur.de",
@@ -47,7 +48,6 @@
       }
     ],
     "1. FSV Mainz 05": [],
-    "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
     "Hamburger SV": [],
@@ -64,16 +64,16 @@
   "candidates": {
     "Bayern München": [],
     "Borussia Dortmund": [],
+    "Bayer Leverkusen": [],
     "RB Leipzig": [],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [],
     "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
-    "TSG Hoffenheim": [],
+    "SC Freiburg": [],
     "Werder Bremen": [],
     "1. FC Union Berlin": [],
     "1. FSV Mainz 05": [],
-    "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
     "Hamburger SV": [],
