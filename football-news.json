@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:17:17.132083+00:00",
+  "updatedAt": "2026-12-26T17:44:30.186191+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [],
@@ -17,22 +17,10 @@
     ],
     "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
+    "SC Freiburg": [],
     "TSG Hoffenheim": [],
     "Werder Bremen": [],
-    "1. FC Union Berlin": [
-      {
-        "title": "Rani Khedira: Alter, Größe, Statistik & Verletzung - Bundesliga Tipphilfe",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5YQWVCV1NoekRVTkE3a2Y2WFNvcVEzcU5LN0diREhkMktzRndEek1oQk96YUt6OVN1cTR0VHVOZktweGhPRDhkQkVNYlNLRS1yVmlwdVZyODV5cmhpaktF?oc=5",
-        "published": "Sat, 19 Dec 2026 12:09:06 GMT",
-        "publisher": "Bundesliga Tipphilfe"
-      },
-      {
-        "title": "Kastriot Imeri: Alter, Größe, Statistik & Verletzung - Bundesliga Tipphilfe",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE44OWRFemZGVkhjWkRScEtFSTFUYVd4OWVPRlNFTHByTnpWMjA4b0xCOUd1OWpfZmxGeFQwNzZmdkxMRU1tOGhDR3NocEQ4SDV4U1dfOWF1T0NYMnpnYnBsSkNR?oc=5",
-        "published": "Sat, 19 Dec 2026 12:03:08 GMT",
-        "publisher": "Bundesliga Tipphilfe"
-      }
-    ],
+    "1. FC Union Berlin": [],
     "1. FSV Mainz 05": [],
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
@@ -57,6 +45,7 @@
     "Eintracht Frankfurt": [],
     "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
+    "SC Freiburg": [],
     "TSG Hoffenheim": [],
     "Werder Bremen": [],
     "1. FC Union Berlin": [],
