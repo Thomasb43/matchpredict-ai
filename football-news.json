@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T05:58:46.058989+00:00",
+  "updatedAt": "2026-12-27T13:36:06.735617+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [],
@@ -33,8 +33,7 @@
     "Real Madrid": [],
     "FC Barcelona": [],
     "Inter Mailand": [],
-    "Juventus": [],
-    "Paris Saint-Germain": []
+    "Juventus": []
   },
   "candidates": {
     "Bayern München": [],
@@ -61,7 +60,6 @@
     "Real Madrid": [],
     "FC Barcelona": [],
     "Inter Mailand": [],
-    "Juventus": [],
-    "Paris Saint-Germain": []
+    "Juventus": []
   }
 }
