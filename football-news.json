@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T22:01:43.203113+00:00",
+  "updatedAt": "2026-12-27T05:58:46.058989+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [],
@@ -17,17 +17,24 @@
     ],
     "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
+    "SC Freiburg": [],
     "TSG Hoffenheim": [],
+    "Werder Bremen": [],
     "1. FC Union Berlin": [],
+    "1. FSV Mainz 05": [],
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
+    "Hamburger SV": [],
     "1. FC Köln": [],
     "Arsenal": [],
     "Liverpool": [],
     "Manchester City": [],
     "Real Madrid": [],
-    "FC Barcelona": []
+    "FC Barcelona": [],
+    "Inter Mailand": [],
+    "Juventus": [],
+    "Paris Saint-Germain": []
   },
   "candidates": {
     "Bayern München": [],
@@ -38,16 +45,23 @@
     "Eintracht Frankfurt": [],
     "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
+    "SC Freiburg": [],
     "TSG Hoffenheim": [],
+    "Werder Bremen": [],
     "1. FC Union Berlin": [],
+    "1. FSV Mainz 05": [],
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
     "FC St. Pauli": [],
+    "Hamburger SV": [],
     "1. FC Köln": [],
     "Arsenal": [],
     "Liverpool": [],
     "Manchester City": [],
     "Real Madrid": [],
-    "FC Barcelona": []
+    "FC Barcelona": [],
+    "Inter Mailand": [],
+    "Juventus": [],
+    "Paris Saint-Germain": []
   }
 }
