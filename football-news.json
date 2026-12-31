@@ -1,9 +1,10 @@
 {
-  "updatedAt": "2026-12-31T06:47:15.562044+00:00",
+  "updatedAt": "2026-12-31T17:20:24.472879+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [],
     "Borussia Dortmund": [],
+    "Bayer Leverkusen": [],
     "RB Leipzig": [],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [
@@ -38,6 +39,7 @@
   "candidates": {
     "Bayern München": [],
     "Borussia Dortmund": [],
+    "Bayer Leverkusen": [],
     "RB Leipzig": [],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [],
