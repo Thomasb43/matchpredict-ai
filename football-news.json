@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02T06:44:08.160908+00:00",
+  "updatedAt": "2027-01-02T16:25:33.109442+00:00",
   "source": "Google News RSS headlines",
   "teams": {
     "Bayern München": [],
@@ -11,15 +11,15 @@
       {
         "title": "Schalke Verletzte: alle Ausfälle aktuell - SchalkeTOTAL",
         "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE10Q0c3c1hDbk9aeFJnNmJCbjA0OXlaZTRGZVBLMENWLVZxZ2cxcVlkazhtd1MwbHZibXFkakI0aHhtQXVzX2c3b3hib3lwMDJDNnYxQTJlTWFHQjdn?oc=5",
-        "published": "Thu, 31 Dec 2026 16:30:43 GMT",
+        "published": "Sat, 02 Jan 2027 09:33:49 GMT",
         "publisher": "SchalkeTOTAL"
       }
     ],
-    "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
     "SC Freiburg": [],
     "TSG Hoffenheim": [],
     "Werder Bremen": [],
+    "1. FC Union Berlin": [],
     "1. FSV Mainz 05": [],
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
@@ -27,8 +27,14 @@
     "Hamburger SV": [],
     "1. FC Köln": [],
     "Arsenal": [],
-    "Liverpool": [],
-    "Manchester City": [],
+    "Liverpool": [
+      {
+        "title": "Liverpool kämpft mit Fieber und Verletzungen vor Villa - Tu Futbolero",
+        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNczBLcGdyU1kzUmp4WkJuUnFkbWxwYnVUTFo1djhrMGV1MTBUOUpjQ0s4OVN6SEx4ZWtISXdGaFBFVEVQY2t3MDhfNkIxMnhPMlNPZy15M0l0OEQ0SnkzSTBMRDVIenBKZzlnRlRseDBPNXQyQldxamxMS0xSX21rVzlmVEZHNzlwa2NKQjRTU3g5ZVRjUnRSMDdRM3JLdFRsX3dIdmFvMA?oc=5",
+        "published": "Tue, 29 Dec 2026 15:25:03 GMT",
+        "publisher": "Tu Futbolero"
+      }
+    ],
     "Real Madrid": [],
     "FC Barcelona": [],
     "Inter Mailand": [],
@@ -42,11 +48,11 @@
     "RB Leipzig": [],
     "VfB Stuttgart": [],
     "Eintracht Frankfurt": [],
-    "Borussia Mönchengladbach": [],
     "VfL Wolfsburg": [],
     "SC Freiburg": [],
     "TSG Hoffenheim": [],
     "Werder Bremen": [],
+    "1. FC Union Berlin": [],
     "1. FSV Mainz 05": [],
     "FC Augsburg": [],
     "1. FC Heidenheim": [],
@@ -55,7 +61,6 @@
     "1. FC Köln": [],
     "Arsenal": [],
     "Liverpool": [],
-    "Manchester City": [],
     "Real Madrid": [],
     "FC Barcelona": [],
     "Inter Mailand": [],
